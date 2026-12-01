@@ -36192,5 +36192,49 @@
       "establishment"
     ],
     "description": "Red River Meats is a meat processor in Spirit Lake, ID, rated 5 stars across 10 Google reviews. Customers highlight their friendly staff, quick turnaround, and professional service. Common review themes include vacuum packing, custom sausage, and wild game processing."
+  },
+  {
+    "name": "Herring Brothers Meats Retail Store",
+    "location": "Guilford, ME",
+    "state": "ME",
+    "species": [
+      "Beef",
+      "Goat",
+      "Hog",
+      "Lamb"
+    ],
+    "logo": null,
+    "slug": "herring-brothers-meats-retail-store-guilford-me",
+    "status": "prospect",
+    "address": "346 Water St",
+    "zip": "04443",
+    "phone": "(207) 876-4395",
+    "website": "https://herringbrothersmeats.com/",
+    "lat": 45.1762011,
+    "lng": -69.3222803,
+    "googleMapsUri": "https://maps.google.com/?cid=10279447201073918267&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "rating": 4.6,
+    "userRatingCount": 72,
+    "hours": [
+      "Monday: 8:00 AM – 4:00 PM",
+      "Tuesday: 8:00 AM – 4:00 PM",
+      "Wednesday: 8:00 AM – 4:00 PM",
+      "Thursday: 8:00 AM – 4:00 PM",
+      "Friday: 8:00 AM – 4:00 PM",
+      "Saturday: 8:00 AM – 4:00 PM",
+      "Sunday: Closed"
+    ],
+    "businessStatus": "OPERATIONAL",
+    "placeTypes": [
+      "butcher_shop",
+      "food_store",
+      "wholesaler",
+      "manufacturer",
+      "food",
+      "store",
+      "point_of_interest",
+      "service",
+      "establishment"
+    ]
   }
 ]
