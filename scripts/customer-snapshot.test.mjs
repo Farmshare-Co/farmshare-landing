@@ -63,14 +63,11 @@ test('reapplying the Nov 5 feed demotes the manual Cataldo promotion and rewrite
 test('Cataldo stays a manual customer without the Florida hubspot id', () => {
   const rows = bySlug(processors);
   const cataldo = rows.get('country-meats-cataldo-id');
-  const florida = rows.get('country-meats-llc-fl');
   assert.equal(cataldo.status, 'customer');
   assert.equal(cataldo.hubspotId, undefined);
   assert.equal(cataldo.state, 'ID');
-  assert.equal(florida.status, 'customer');
-  assert.equal(florida.state, 'FL');
-  assert.equal(florida.hubspotId, '23221205291');
-  assert.equal(florida.address, undefined);
+  assert.equal(rows.has('country-meats-llc-fl'), false);
+  assert.equal(processors.some((row) => row.hubspotId === '23221205291'), false);
 
   assert.equal(rows.get('q-bar-s-custom-meats-laketown-ut').status, 'prospect');
   assert.equal(rows.get('the-butchers-block-va-llc-dry-fork-va').status, 'prospect');
@@ -84,9 +81,22 @@ test('Cataldo stays a manual customer without the Florida hubspot id', () => {
   assert.equal(rows.get('flint-packers-ga').location, 'Oglethorpe, GA');
   assert.equal(rows.get('flint-packers-ga').status, 'customer');
 
-  for (const slug of ['stillwater-packing-co-mt', 'vera-earl-ranch-az']) {
-    assert.equal(rows.get(slug).address, undefined);
-    assert.equal(rows.get(slug).description, undefined);
-    assert.equal(rows.get(slug).status, 'customer');
-  }
+  const stillwater = rows.get('stillwater-packing-co-mt');
+  assert.equal(stillwater.status, 'customer');
+  assert.equal(stillwater.hubspotId, '57564541204');
+  assert.equal(stillwater.location, 'Columbus, MT');
+  assert.equal(stillwater.address, '42 Hersrud Road');
+  assert.equal(stillwater.description, undefined);
+  assert.equal(stillwater.hasPartnerPage, undefined);
+
+  const stockmans = rows.get('vera-earl-ranch-az');
+  assert.equal(stockmans.status, 'customer');
+  assert.equal(stockmans.name, "Stockman's Processing");
+  assert.equal(stockmans.slug, 'vera-earl-ranch-az');
+  assert.equal(stockmans.logo, '/logos/vera-earl-ranch-az.png');
+  assert.equal(stockmans.hubspotId, '54223093374');
+  assert.equal(stockmans.location, 'Sonoita, AZ');
+  assert.equal(stockmans.address, '354 Santa Rita Rd');
+  assert.equal(stockmans.description, undefined);
+  assert.equal(stockmans.hasPartnerPage, undefined);
 });

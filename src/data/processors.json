@@ -1017,8 +1017,7 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "20397058310",
-    "hasPartnerPage": false
+    "hubspotId": "20397058310"
   },
   {
     "name": "Big Sky Butcher",
@@ -3554,8 +3553,7 @@
       "establishment"
     ],
     "partnerSlug": "double-l-processing-ny",
-    "hubspotId": "58295574549",
-    "hasPartnerPage": false
+    "hubspotId": "58295574549"
   },
   {
     "name": "Dutch Valley Meats, Inc.",
@@ -4933,14 +4931,16 @@
     "state": "ME",
     "species": [
       "Beef",
-      "Hog"
+      "Goat",
+      "Hog",
+      "Lamb"
     ],
     "logo": "/logos/hatchs.png",
     "slug": "hatchs-custom-meat-cutting-llc-crystal-me",
     "status": "customer",
     "address": "23 Prescott Road",
     "zip": "04747",
-    "phone": "2074632645",
+    "phone": "(207) 463-2645",
     "website": "hatchscustommeatcutting.com",
     "description": "Hatch’s Custom Meat Cutting, LLC of Maine is a full-service slaughterhouse and meat processing facility located in the Southern Aroostook region.",
     "lat": 46.007585,
@@ -4966,8 +4966,7 @@
       "establishment"
     ],
     "partnerSlug": "hatchs-custom-meat-cutting-llc-crystal-me",
-    "hubspotId": "59248814597",
-    "hasPartnerPage": false
+    "hubspotId": "59248814597"
   },
   {
     "name": "Haun's Meat and Sausage LLC",
@@ -6788,7 +6787,7 @@
     ],
     "logo": "https://static.wixstatic.com/media/496db4_9662fc14c10949de8924ec4f7b3a6475~mv2.jpg",
     "slug": "local-cuts-meat-company-zephyr-tx",
-    "status": "prospect",
+    "status": "customer",
     "address": "3024 FM 1467 SOUTH",
     "zip": "76890",
     "phone": "(325) 510-5064",
@@ -6818,7 +6817,8 @@
       "wholesaler",
       "point_of_interest",
       "establishment"
-    ]
+    ],
+    "hubspotId": "23216153006"
   },
   {
     "name": "Lone Crow Meat Processing",
@@ -10144,7 +10144,7 @@
     ],
     "logo": "/logos/renick-valley.png",
     "slug": "renick-valley-meats-renick-wv",
-    "status": "customer",
+    "status": "prospect",
     "address": "1340 Old Renick Valley Rd",
     "zip": "24966",
     "website": "countrysidemeatwv.com",
@@ -11374,7 +11374,7 @@
       "establishment"
     ],
     "partnerSlug": "spruce-hill-meats-llc-bowman-nd",
-    "hasPartnerPage": false
+    "hubspotId": "48895785252"
   },
   {
     "name": "St. Anthony Meats",
@@ -12374,7 +12374,7 @@
   },
   {
     "name": "Triple C Meats",
-    "location": "IL",
+    "location": "Anna, IL",
     "state": "IL",
     "species": [
       "Beef",
@@ -12415,8 +12415,7 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "20397150006",
-    "hasPartnerPage": false
+    "hubspotId": "20397150006"
   },
   {
     "name": "UP Products LLC",
@@ -14015,8 +14014,7 @@
     ],
     "description": "B & R Meat Processing is a meat processor in Winslow, AR, rated 4.2 stars across 58 Google reviews. Customers highlight their quick turnaround. Common review themes include custom sausage and taxidermy.",
     "partnerSlug": "b-and-r-meat-processing-winslow-ar",
-    "hubspotId": "23218137865",
-    "hasPartnerPage": false
+    "hubspotId": "23218137865"
   },
   {
     "name": "Calhoun meat processing",
@@ -30909,7 +30907,7 @@
       "Hog"
     ],
     "slug": "p3-custom-meats-dunlap-tn",
-    "status": "prospect",
+    "status": "customer",
     "address": "27015 US-127",
     "zip": "37327",
     "phone": "(423) 554-4288",
@@ -30938,7 +30936,8 @@
       "manufacturer",
       "establishment"
     ],
-    "description": "P3 Custom Meats is a meat processor in Dunlap, TN, rated 4.8 stars across 66 Google reviews. Customers highlight their quick turnaround, professional service, and family-owned operation. Common review themes include wild game processing and hunting season slots."
+    "description": "P3 Custom Meats is a meat processor in Dunlap, TN, rated 4.8 stars across 66 Google reviews. Customers highlight their quick turnaround, professional service, and family-owned operation. Common review themes include wild game processing and hunting season slots.",
+    "hubspotId": "59180366345"
   },
   {
     "name": "Whitleyville Station",
@@ -35150,7 +35149,7 @@
     ],
     "logo": "/logos/el-farms.png",
     "slug": "e-l-farms-meat-processing-butcher-shop-grabill-in",
-    "status": "customer",
+    "status": "prospect",
     "address": "15610 Grabill Rd",
     "zip": "46741",
     "phone": "(260) 409-9868",
@@ -36072,38 +36071,41 @@
     "description": "Nettles Beef Processing is a meat processor in Lake City, FL, rated 4.1 stars across 25 Google reviews. Customers highlight their clean facility."
   },
   {
-    "name": "Country Meats, LLC",
-    "location": "FL",
-    "state": "FL",
-    "species": [],
-    "logo": null,
-    "slug": "country-meats-llc-fl",
-    "status": "customer",
-    "hubspotId": "23221205291",
-    "hasPartnerPage": false
-  },
-  {
     "name": "Stillwater Packing Co.",
-    "location": "MT",
+    "location": "Columbus, MT",
     "state": "MT",
-    "species": [],
+    "species": [
+      "Beef",
+      "Hog",
+      "Lamb"
+    ],
     "logo": null,
     "slug": "stillwater-packing-co-mt",
     "status": "customer",
     "hubspotId": "57564541204",
-    "hasPartnerPage": false
+    "address": "42 Hersrud Road",
+    "zip": "59019",
+    "phone": "(406) 322-5666",
+    "lat": 45.671174497183,
+    "lng": -109.279458074197
   },
   {
-    "name": "Vera Earl Ranch",
-    "location": "AZ",
+    "name": "Stockman's Processing",
+    "location": "Sonoita, AZ",
     "state": "AZ",
-    "species": [],
+    "species": [
+      "Beef"
+    ],
     "logo": "/logos/vera-earl-ranch-az.png",
     "slug": "vera-earl-ranch-az",
     "status": "customer",
     "hubspotId": "54223093374",
-    "website": "https://veraearlranch.com",
-    "hasPartnerPage": false
+    "website": "https://stockmansprocessing.com",
+    "address": "354 Santa Rita Rd",
+    "zip": "85637",
+    "phone": "(520) 455-9317",
+    "lat": 31.709272648228,
+    "lng": -110.709402184639
   },
   {
     "name": "Busy Bones Butcher, LLC",
@@ -36118,7 +36120,7 @@
     ],
     "logo": "/logos/busy-bones-butcher-llc-cozad-ne.jpeg",
     "slug": "busy-bones-butcher-llc-cozad-ne",
-    "status": "prospect",
+    "status": "customer",
     "address": "75829 County Rd 426",
     "zip": "69130",
     "phone": "(308) 784-3663",
@@ -36147,7 +36149,8 @@
       "service",
       "establishment"
     ],
-    "description": "Busy Bones Butcher, LLC is a meat processor in Cozad, NE, rated 4.9 stars across 50 Google reviews. Customers highlight their friendly staff and clean facility. Common review themes include custom sausage and smoked meats."
+    "description": "Busy Bones Butcher, LLC is a meat processor in Cozad, NE, rated 4.9 stars across 50 Google reviews. Customers highlight their friendly staff and clean facility. Common review themes include custom sausage and smoked meats.",
+    "hubspotId": "57145090581"
   },
   {
     "name": "Red River Meats",
@@ -36239,45 +36242,41 @@
     "partnerSlug": "herring-brothers-meats-retail-store-guilford-me"
   },
   {
-    "name": "Hatch's Custom Meat Cutting, LLC",
-    "location": "Crystal, ME",
-    "state": "ME",
+    "name": "Lawton Meat Processing",
+    "location": "Lawton, OK",
+    "state": "OK",
+    "species": [
+      "Beef",
+      "Hog"
+    ],
+    "logo": null,
+    "slug": "lawton-meat-processing-lawton-ok",
+    "status": "customer",
+    "hubspotId": "58849113149",
+    "address": "603 SE F Ave",
+    "zip": "73501",
+    "phone": "(580) 353-6448",
+    "lat": 34.60154365606,
+    "lng": -98.381493181361
+  },
+  {
+    "name": "New England Meat Company",
+    "location": "Stafford Springs, CT",
+    "state": "CT",
     "species": [
       "Beef",
       "Goat",
-      "Hog",
       "Lamb"
     ],
     "logo": null,
-    "slug": "hatch-s-custom-meat-cutting-llc-crystal-me",
+    "slug": "new-england-meat-company-stafford-springs-ct",
     "status": "customer",
-    "address": "23 Prescott Rd",
-    "zip": "04747",
-    "phone": "(207) 463-2645",
-    "website": "http://www.hatchscustommeatcutting.com/",
-    "lat": 46.007079499999996,
-    "lng": -68.3224776,
-    "googleMapsUri": "https://maps.google.com/?cid=9581982882294512673&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-    "rating": 5,
-    "userRatingCount": 3,
-    "hours": [
-      "Monday: 7:30 AM – 4:30 PM",
-      "Tuesday: 7:30 AM – 4:30 PM",
-      "Wednesday: 7:30 AM – 4:30 PM",
-      "Thursday: 7:30 AM – 4:30 PM",
-      "Friday: 7:30 AM – 4:30 PM",
-      "Saturday: Closed",
-      "Sunday: Closed"
-    ],
-    "businessStatus": "OPERATIONAL",
-    "placeTypes": [
-      "food_store",
-      "food",
-      "store",
-      "point_of_interest",
-      "establishment"
-    ],
-    "description": "Hatch's Custom Meat Cutting, LLC is a meat processor in Crystal, ME, rated 5 stars across 3 Google reviews. Customers highlight their clean facility.",
-    "partnerSlug": "hatch-s-custom-meat-cutting-llc-crystal-me"
+    "hubspotId": "58429132094",
+    "address": "30 Furnace Hollow Rd",
+    "zip": "06076",
+    "phone": "(860) 684-3505",
+    "website": "https://newenglandmeatco.com",
+    "lat": 41.9683560909,
+    "lng": -72.28714082789
   }
 ]
