@@ -36205,7 +36205,7 @@
     ],
     "logo": null,
     "slug": "herring-brothers-meats-retail-store-guilford-me",
-    "status": "prospect",
+    "status": "customer",
     "address": "346 Water St",
     "zip": "04443",
     "phone": "(207) 876-4395",
@@ -36235,7 +36235,8 @@
       "point_of_interest",
       "service",
       "establishment"
-    ]
+    ],
+    "partnerSlug": "herring-brothers-meats-retail-store-guilford-me"
   },
   {
     "name": "Hatch's Custom Meat Cutting, LLC",
