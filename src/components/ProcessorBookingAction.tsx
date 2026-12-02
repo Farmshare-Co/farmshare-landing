@@ -1,12 +1,6 @@
-import { Calendar, ChevronRight, Phone, Send } from 'lucide-react';
+import { Calendar, ChevronRight, Send } from 'lucide-react';
 import type { Processor } from '../data/processors';
-import {
-  bookingMode,
-  formatPhoneLabel,
-  liveBookingFacilities,
-  partnerBookingHref,
-  telDigits,
-} from '../lib/bookingMode.mjs';
+import { bookingMode, liveBookingFacilities, partnerBookingHref } from '../lib/bookingMode.mjs';
 
 export type RequestIntent = 'schedule' | 'info' | 'onboarding';
 
@@ -26,8 +20,6 @@ export default function ProcessorBookingAction({ processor, onRequest, size = 'c
     ? 'flex w-full items-center justify-between text-xs font-semibold rounded-md px-2 py-1.5 bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors'
     : 'flex w-full items-center justify-between text-sm rounded-lg px-3 py-2 bg-stone-100 text-stone-600 hover:bg-stone-200 transition-colors';
   const icon = compact ? 'h-3 w-3' : 'h-4 w-4';
-  const phoneDigits = telDigits(processor.phone);
-  const phoneLabel = formatPhoneLabel(processor.phone);
 
   if (mode === 'direct') {
     const target = liveBookingFacilities(processor)[0];
@@ -49,28 +41,17 @@ export default function ProcessorBookingAction({ processor, onRequest, size = 'c
 
   if (mode === 'onboarding') {
     return (
-      <div>
-        <button
-          type="button"
-          onClick={() => onRequest(processor, 'onboarding')}
-          className={primary}
-        >
-          <span className="inline-flex items-center">
-            <Calendar className={`${icon} mr-1.5`} />
-            Schedule Online
-          </span>
-          <ChevronRight className={icon} />
-        </button>
-        {phoneDigits && (
-          <a
-            href={`tel:${phoneDigits}`}
-            className={`mt-2 inline-flex items-center gap-1 font-semibold text-brand-green hover:underline ${compact ? 'text-[11px]' : 'text-xs'}`}
-          >
-            <Phone className={compact ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
-            Call {phoneLabel}
-          </a>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => onRequest(processor, 'onboarding')}
+        className={primary}
+      >
+        <span className="inline-flex items-center">
+          <Calendar className={`${icon} mr-1.5`} />
+          Schedule Online
+        </span>
+        <ChevronRight className={icon} />
+      </button>
     );
   }
 

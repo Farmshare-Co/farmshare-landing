@@ -8,10 +8,8 @@ import { displayedProse } from '../lib/listingProse.mjs';
 import {
   bookingFacilities,
   bookingMode,
-  formatPhoneLabel,
   liveBookingFacilities,
   partnerBookingHref,
-  telDigits,
 } from '../lib/bookingMode.mjs';
 import RequestSchedulingModal from '../components/RequestSchedulingModal';
 
@@ -141,24 +139,12 @@ function BookingCtas({ processor, variant, onOnboarding }: { processor: Processo
   );
 }
 
-function OnboardingCtas({ processor, onRequest, tone }: { processor: Processor; onRequest: () => void; tone: 'onGreen' | 'onWhite' }) {
-  const digits = telDigits(processor.phone);
-  const phoneClass = tone === 'onGreen'
-    ? 'text-white/90 hover:text-white'
-    : 'text-brand-green hover:text-brand-orange';
+function OnboardingCtas({ onRequest }: { onRequest: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-3">
-      <button type="button" onClick={onRequest} className={bookingCtaClass}>
-        <Calendar className="mr-2 h-5 w-5" />
-        Schedule Online
-      </button>
-      {digits && (
-        <a href={`tel:${digits}`} className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${phoneClass}`}>
-          <Phone className="h-4 w-4" />
-          Call {formatPhoneLabel(processor.phone)}
-        </a>
-      )}
-    </div>
+    <button type="button" onClick={onRequest} className={bookingCtaClass}>
+      <Calendar className="mr-2 h-5 w-5" />
+      Schedule Online
+    </button>
   );
 }
 
@@ -347,7 +333,7 @@ export default function ProcessorDetail() {
             {mode === 'direct' ? (
               <BookingCtas processor={processor} variant="hero" onOnboarding={() => setRequestIntent('onboarding')} />
             ) : mode === 'onboarding' ? (
-              <OnboardingCtas processor={processor} onRequest={() => setRequestIntent('onboarding')} tone="onGreen" />
+              <OnboardingCtas onRequest={() => setRequestIntent('onboarding')} />
             ) : infoRequest ? (
               <InfoRequestCtas processor={processor} onRequest={() => setRequestIntent('info')} tone="onGreen" />
             ) : (
@@ -526,7 +512,7 @@ export default function ProcessorDetail() {
                 {mode === 'direct' ? (
                   <BookingCtas processor={processor} variant="footer" onOnboarding={() => setRequestIntent('onboarding')} />
                 ) : mode === 'onboarding' ? (
-                  <OnboardingCtas processor={processor} onRequest={() => setRequestIntent('onboarding')} tone="onWhite" />
+                  <OnboardingCtas onRequest={() => setRequestIntent('onboarding')} />
                 ) : infoRequest ? (
                   <InfoRequestCtas processor={processor} onRequest={() => setRequestIntent('info')} tone="onWhite" />
                 ) : (
@@ -549,7 +535,7 @@ export default function ProcessorDetail() {
                 </p>
               ) : mode === 'onboarding' ? (
                 <p className="text-stone-700 mb-4">
-                  Schedule Online sends your preferred dates to Farmshare. The team handles the request with {processor.name} while the plant's online calendar is being set up.{processor.phone ? ` You can also call the plant at ${formatPhoneLabel(processor.phone)}.` : ''}
+                  Schedule Online sends your preferred dates to Farmshare. The team handles the request with {processor.name} while the plant's online calendar is being set up.
                 </p>
               ) : infoRequest ? (
                 <p className="text-stone-700 mb-4">
