@@ -20,6 +20,14 @@ export const BOOKING_PAGE_QUERY = `query BookingPageBySlug($slug: String) {
   }
 }`;
 
+/** Manual hold. `live: false` keeps the request form until the override is removed. */
+export function partnerPageOverrideLive(processor) {
+  const override = processor?.partnerPageOverride;
+  if (!override || typeof override !== 'object') return null;
+  if (override.live === true || override.live === false) return override.live;
+  return null;
+}
+
 export function customerFacilitySlugs(processor) {
   if (!processor || processor.status !== 'customer') return [];
   const facilities = Array.isArray(processor.partnerFacilities) ? processor.partnerFacilities : [];
@@ -57,16 +65,19 @@ export function applyPartnerPageLiveness(processors, liveBySlug) {
     }
 
     const slugs = customerFacilitySlugs(processor);
-    if (slugs.some((slug) => !isConfirmed(liveBySlug[slug]))) return processor;
+    const override = partnerPageOverrideLive(processor);
+    if (override === null && slugs.some((slug) => !isConfirmed(liveBySlug[slug]))) return processor;
 
-    const plantLive = slugs.some((slug) => liveBySlug[slug] === true);
+    const plantLive = override !== null
+      ? override
+      : slugs.some((slug) => liveBySlug[slug] === true);
     const facilities = Array.isArray(processor.partnerFacilities) ? processor.partnerFacilities : [];
     let facilityChanged = false;
     let updatedFacilities = facilities;
     if (facilities.length > 0) {
       updatedFacilities = facilities.map((facility) => {
         if (!facility || !facility.slug) return facility;
-        const live = liveBySlug[facility.slug] === true;
+        const live = override !== null ? override : liveBySlug[facility.slug] === true;
         if (facility.partnerPageLive === live) return facility;
         facilityChanged = true;
         return { ...facility, partnerPageLive: live };
@@ -84,8 +95,8 @@ export function applyPartnerPageLiveness(processors, liveBySlug) {
 }
 
 /**
- * true when the booking page can render this processor.
- * false only when the API confirms there is no processor for the slug.
+ * true when the booking page is enabled.
+ * false when the API confirms there is no processor, or the record is disabled.
  * 'unknown' for errors or a shape we do not understand.
  */
 export function bookingPageStatus(payload) {
@@ -94,6 +105,8 @@ export function bookingPageStatus(payload) {
   if (!data || !Object.prototype.hasOwnProperty.call(data, 'processingPartnersOne')) return 'unknown';
   const page = data.processingPartnersOne;
   if (page == null) return false;
-  if (typeof page === 'object' && page.vendor && page.vendor._id) return true;
+  if (typeof page !== 'object' || !page.vendor || !page.vendor._id) return 'unknown';
+  if (page.isEnabled === false) return false;
+  if (page.isEnabled === true) return true;
   return 'unknown';
 }

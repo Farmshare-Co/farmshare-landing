@@ -59,6 +59,44 @@ test('One Sixty is live from the booking query even without a marketing landing 
   assert.equal(bookingPageStatus({ data: { landingPagePublicBySlug: null } }), 'unknown');
 });
 
+test('a disabled booking record counts as no page', () => {
+  assert.equal(bookingPageStatus({
+    data: {
+      processingPartnersOne: {
+        slug: 'triple-c-meats-anna-il',
+        isEnabled: false,
+        vendor: { _id: 'vendor-triple', shop_name: 'Triple C Meats' },
+      },
+    },
+  }), false);
+});
+
+test('a manual override keeps the request form when the booking record is enabled', () => {
+  const localCuts = {
+    slug: 'local-cuts-meat-company-zephyr-tx',
+    status: 'customer',
+    partnerSlug: 'local-cuts-meat-company',
+    partnerPageLive: true,
+    partnerPageOverride: {
+      live: false,
+      reason: 'Billing starts January 1, 2027',
+      until: '2027-01-01',
+    },
+  };
+  const result = applyPartnerPageLiveness([localCuts], {
+    'local-cuts-meat-company': true,
+  });
+  assert.equal(result.changed, true);
+  assert.equal(result.processors[0].partnerPageLive, false);
+  assert.deepEqual(result.processors[0].partnerPageOverride, localCuts.partnerPageOverride);
+
+  const again = applyPartnerPageLiveness(result.processors, {
+    'local-cuts-meat-company': true,
+  });
+  assert.equal(again.changed, false);
+  assert.equal(again.processors[0].partnerPageLive, false);
+});
+
 test('the sync writes partnerPageLive per facility and leaves prospects alone', () => {
   const liveBySlug = {
     'lawton-meat-processing-lawton-ok': false,

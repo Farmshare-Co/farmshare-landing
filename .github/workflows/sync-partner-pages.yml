@@ -1,8 +1,9 @@
 # Mark which customer facilities have a live booking page.
 #
 # Queries processingPartnersOne, the same record behind
-# partners.farmshare.co/processors/{slug}. A confirmed miss writes
-# partnerPageLive false. An error leaves the current flag alone. The production
+# partners.farmshare.co/processors/{slug}. A confirmed miss, or a record
+# with isEnabled false, writes partnerPageLive false. partnerPageOverride
+# wins over the API. An error leaves the current flag alone. The production
 # build does not call the partners API. When a page appears, the next run
 # commits the flag and pushes to main so Schedule Online switches to the
 # direct booking link.

@@ -32,8 +32,13 @@ export function partnerBookingHref(slug) {
   return `https://partners.farmshare.co/processors/${slug}?ref=farmshare-directory`;
 }
 
+function overrideForcesOff(processor) {
+  return processor?.partnerPageOverride?.live === false;
+}
+
 /** One entry per booking target. Multi-facility plants use partnerFacilities. */
 export function bookingFacilities(processor) {
+  const forcedOff = overrideForcesOff(processor);
   const facilities = Array.isArray(processor?.partnerFacilities) ? processor.partnerFacilities : [];
   if (facilities.length > 0) {
     return facilities
@@ -41,7 +46,7 @@ export function bookingFacilities(processor) {
       .map((facility) => ({
         slug: facility.slug,
         label: facility.label || '',
-        partnerPageLive: facility.partnerPageLive === true,
+        partnerPageLive: forcedOff ? false : facility.partnerPageLive === true,
       }));
   }
   const slug = processor?.partnerSlug || processor?.slug;
@@ -49,7 +54,7 @@ export function bookingFacilities(processor) {
   return [{
     slug,
     label: '',
-    partnerPageLive: processor?.partnerPageLive === true,
+    partnerPageLive: forcedOff ? false : processor?.partnerPageLive === true,
   }];
 }
 

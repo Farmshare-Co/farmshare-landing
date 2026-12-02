@@ -1022,7 +1022,12 @@
       "establishment"
     ],
     "hubspotId": "20397058310",
-    "partnerPageLive": false
+    "partnerPageLive": false,
+    "partnerPageOverride": {
+      "live": false,
+      "reason": "No booking page yet. Billing starts January 18, 2027.",
+      "until": "2027-01-18"
+    }
   },
   {
     "name": "Big Sky Butcher",
@@ -6839,8 +6844,13 @@
       "establishment"
     ],
     "hubspotId": "23216153006",
-    "partnerPageLive": true,
-    "partnerSlug": "local-cuts-meat-company"
+    "partnerPageLive": false,
+    "partnerSlug": "local-cuts-meat-company",
+    "partnerPageOverride": {
+      "live": false,
+      "reason": "New customer. Billing starts January 1, 2027.",
+      "until": "2027-01-01"
+    }
   },
   {
     "name": "Lone Crow Meat Processing",
@@ -12453,8 +12463,13 @@
       "establishment"
     ],
     "hubspotId": "20397150006",
-    "partnerPageLive": true,
-    "partnerSlug": "triple-c-meats-anna-il"
+    "partnerPageLive": false,
+    "partnerSlug": "triple-c-meats-anna-il",
+    "partnerPageOverride": {
+      "live": false,
+      "reason": "Booking record is disabled. Billing starts January 1, 2027.",
+      "until": "2027-01-01"
+    }
   },
   {
     "name": "UP Products LLC",
@@ -30983,7 +30998,12 @@
     ],
     "description": "P3 Custom Meats is a meat processor in Dunlap, TN, rated 4.8 stars across 66 Google reviews. Customers highlight their quick turnaround, professional service, and family-owned operation. Common review themes include wild game processing and hunting season slots.",
     "hubspotId": "59180366345",
-    "partnerPageLive": false
+    "partnerPageLive": false,
+    "partnerPageOverride": {
+      "live": false,
+      "reason": "No booking page yet. Billing starts February 1, 2027.",
+      "until": "2027-02-01"
+    }
   },
   {
     "name": "Whitleyville Station",
