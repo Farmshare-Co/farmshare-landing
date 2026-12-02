@@ -29,9 +29,13 @@ export interface Processor {
   /** Slug used by partners.farmshare.co. Differs from `slug` when the landing
    *  directory and partner admin disagree on casing, punctuation, or city. */
   partnerSlug?: string;
-  /** Live booking page on partners.farmshare.co. Absent means true.
-   *  `false` plants stay in the directory but offer an info request instead of a booking link. */
+  /** Explicit opt-out of the partners booking link. Absent means the plant can
+   *  schedule. `false` shows Request info. Page existence is `partnerPageLive`. */
   hasPartnerPage?: boolean;
+  /** True when at least one facility slug has a published partners page.
+   *  Chooses Schedule Online (direct link vs onboarding request). The Online
+   *  scheduling filter does not read this field. */
+  partnerPageLive?: boolean;
   /** Multi-facility customers have more than one booking page
    *  (e.g. separate USDA + Custom plants). If set, takes precedence over
    *  `partnerSlug` when rendering booking CTAs. */
@@ -52,6 +56,8 @@ export interface Processor {
 export interface PartnerFacility {
   slug: string;
   label: string;
+  /** Result of landingPagePublicBySlug for this facility. */
+  partnerPageLive?: boolean;
 }
 
 export const processors: Processor[] = processorsData as Processor[];
@@ -72,8 +78,9 @@ export function partnerFacilitiesFor(p: Processor): PartnerFacility[] {
   return [{ slug, label: '' }];
 }
 
-/** Customer with a live partners.farmshare.co booking page.
- *  `hasPartnerPage: false` is an explicit opt-out; a missing field stays bookable. */
+/** Customer included in the Online scheduling filter and badge.
+ *  `hasPartnerPage: false` is an explicit opt-out. A missing `partnerPageLive`
+ *  flag does not remove a customer from this set. */
 export function showsPartnerBooking(p: Processor): boolean {
   return p.status === 'customer' && p.hasPartnerPage !== false;
 }

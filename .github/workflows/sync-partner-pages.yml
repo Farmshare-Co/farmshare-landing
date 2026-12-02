@@ -1,0 +1,47 @@
+# Mark which customer facilities have a published partners.farmshare.co page.
+#
+# Queries landingPagePublicBySlug and writes partnerPageLive. The production
+# build does not call the partners API. When a page is published, the next run
+# commits the flag and pushes to main so the plant's Schedule Online button
+# switches to its direct booking link.
+# No repository secret is required.
+
+name: Sync partner pages
+
+on:
+  schedule:
+    # 14:15 UTC daily, after the customer-logo sync and off the hour.
+    - cron: '15 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-partner-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Refresh published partner pages
+        run: node scripts/sync-partner-pages.mjs
+
+      - name: Commit updated page flags
+        run: |
+          if git diff --quiet -- src/data/processors.json; then
+            echo "Partner pages unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/processors.json
+          git commit -m "Update partnerPageLive from published partners pages"
+          git push

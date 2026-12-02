@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { MapPin, Calendar, ArrowLeft, ExternalLink, Map as MapIcon, List, Navigation, X, CheckCircle2, Send, ChevronRight } from 'lucide-react';
-import { processors, stateNames, stateSlugToAbbr, showsPartnerBooking } from '../data/processors';
+import { MapPin, Calendar, ArrowLeft, Map as MapIcon, List, Navigation, X, CheckCircle2 } from 'lucide-react';
+import { processors, stateNames, stateSlugToAbbr, showsPartnerBooking, type Processor } from '../data/processors';
 import { displayLocation } from '../lib/listingPlace.mjs';
 import { stateAdjacency } from '../data/stateAdjacency';
 import ProcessorMap from '../components/ProcessorMap';
+import ProcessorBookingAction, { type RequestIntent } from '../components/ProcessorBookingAction';
+import RequestSchedulingModal from '../components/RequestSchedulingModal';
 import { useUserLocation, distanceMiles } from '../hooks/useUserLocation';
 
 export default function StatePage() {
@@ -13,6 +15,7 @@ export default function StatePage() {
   const stateFull = stateAbbr ? stateNames[stateAbbr] : undefined;
   const stateProcessorsRaw = stateAbbr ? processors.filter(p => p.state === stateAbbr) : [];
   const [view, setView] = useState<'list' | 'map'>('list');
+  const [request, setRequest] = useState<{ processor: Processor; intent: RequestIntent } | null>(null);
   const userLoc = useUserLocation();
   const stateProcessors = userLoc.location
     ? [...stateProcessorsRaw].sort((a, b) => {
@@ -161,19 +164,26 @@ export default function StatePage() {
 
             {view === 'map' && (
               <div className="mb-12">
-                <ProcessorMap processors={stateProcessors} userLocation={userLoc.location} maxZoomOnFit={8} />
+                <ProcessorMap
+                  processors={stateProcessors}
+                  userLocation={userLoc.location}
+                  maxZoomOnFit={8}
+                  onRequest={(processor, intent) => setRequest({ processor, intent })}
+                />
               </div>
             )}
 
             {view === 'list' && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
               {stateProcessors.map((processor, index) => (
-                <Link
+                <article
                   key={index}
-                  to={`/find-a-processor/${processor.slug}`}
-                  className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden block"
+                  className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col"
                 >
-                  <div className="p-6">
+                  <Link
+                    to={`/find-a-processor/${processor.slug}`}
+                    className="p-6 pb-0 block flex-1"
+                  >
                     <div className="flex items-start gap-4 mb-4">
                       {processor.logo ? (
                         <img
@@ -218,34 +228,14 @@ export default function StatePage() {
                         ))}
                       </div>
                     )}
-
-                    {showsPartnerBooking(processor) ? (
-                      <div className="flex items-center justify-between text-sm bg-brand-green rounded-lg px-3 py-2 shadow-sm group-hover:bg-brand-green/90 transition-colors">
-                        <div className="flex items-center font-semibold text-white">
-                          <Calendar className="h-4 w-4 mr-2" />
-                          <span>Book now — real-time availability</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-white" />
-                      </div>
-                    ) : processor.hasPartnerPage === false ? (
-                      <div className="flex items-center justify-between text-sm bg-stone-100 rounded-lg px-3 py-2">
-                        <div className="flex items-center text-stone-600">
-                          <Send className="h-4 w-4 mr-2" />
-                          <span>Request info</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-brand-orange transition-colors" />
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-between text-sm bg-stone-100 rounded-lg px-3 py-2">
-                        <div className="flex items-center text-stone-600">
-                          <Send className="h-4 w-4 mr-2" />
-                          <span>Send scheduling request</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-brand-orange transition-colors" />
-                      </div>
-                    )}
+                  </Link>
+                  <div className="px-6 pb-6">
+                    <ProcessorBookingAction
+                      processor={processor}
+                      onRequest={(next, intent) => setRequest({ processor: next, intent })}
+                    />
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
             )}
@@ -301,6 +291,15 @@ export default function StatePage() {
           </div>
         </div>
       </section>
+
+      <RequestSchedulingModal
+        open={request !== null}
+        onClose={() => setRequest(null)}
+        processorSlug={request?.processor.slug ?? ''}
+        processorName={request?.processor.name ?? ''}
+        intent={request?.intent ?? 'schedule'}
+        processorPhone={request?.processor.phone}
+      />
 
       {/* CTA */}
       <section className="py-16 bg-white">

@@ -6,8 +6,8 @@ interface Props {
   onClose: () => void;
   processorSlug: string;
   processorName: string;
-  /** `info` is a request about a plant that has no live booking page. */
-  intent?: 'schedule' | 'info';
+  /** `info` is the opt-out request. `onboarding` is a customer whose partners page is not published yet. */
+  intent?: 'schedule' | 'info' | 'onboarding';
   processorPhone?: string;
 }
 
@@ -49,9 +49,11 @@ const TIMING_OPTIONS: string[] = (() => {
 
 export default function RequestSchedulingModal({ open, onClose, processorSlug, processorName, intent = 'schedule', processorPhone }: Props) {
   const isInfo = intent === 'info';
+  const isOnboarding = intent === 'onboarding';
   const [species, setSpecies] = useState('');
   const [headCount, setHeadCount] = useState('');
   const [timing, setTiming] = useState('');
+  const [preferredDates, setPreferredDates] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -106,7 +108,8 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
 
   if (!open) return null;
 
-  const canSubmit = species && headCount && timing && name && email && phone && turnstileToken;
+  const whenOk = isOnboarding ? preferredDates.trim() : timing;
+  const canSubmit = species && headCount && whenOk && name && email && phone && turnstileToken;
 
   function resetTurnstile() {
     const w = window as TurnstileWindow;
@@ -118,7 +121,7 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!species || !headCount || !timing || !name || !email || !phone) return;
+    if (!species || !headCount || !whenOk || !name || !email || !phone) return;
     if (!turnstileToken) {
       setError('Please complete the security check before submitting.');
       return;
@@ -132,17 +135,21 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: '58b18cea-2b1d-443b-80d9-1de172fde179',
-          subject: isInfo
-            ? `Request info: ${processorName} — ${species} × ${headCount}, ${timing}`
-            : `📆 ${processorName}: ${species} × ${headCount}, ${timing}`,
+          subject: isOnboarding
+            ? `Scheduling request for ${processorName} (onboarding, no live calendar yet)`
+            : isInfo
+              ? `Request info: ${processorName} — ${species} × ${headCount}, ${timing}`
+              : `📆 ${processorName}: ${species} × ${headCount}, ${timing}`,
           from_name: 'Farmshare Directory',
           to: 'henry@farmshare.co, wyatt@farmshare.co',
           processor_slug: processorSlug,
           processor_name: processorName,
           ...(isInfo ? { request_type: 'info' } : {}),
+          ...(isOnboarding ? { request_type: 'onboarding' } : {}),
           species,
           head_count: headCount,
-          timing,
+          timing: isOnboarding ? preferredDates.trim() : timing,
+          ...(isOnboarding ? { preferred_dates: preferredDates.trim() } : {}),
           name,
           email,
           phone,
@@ -170,6 +177,7 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
     setSpecies('');
     setHeadCount('');
     setTiming('');
+    setPreferredDates('');
     setName('');
     setEmail('');
     setPhone('');
@@ -200,8 +208,10 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
       >
         <div className="flex items-start justify-between p-6 border-b border-stone-100">
           <div>
-            <h2 className="text-xl font-roca text-brand-green">{isInfo ? 'Request info' : 'Request scheduling'}</h2>
-            <p className="text-sm text-stone-500 mt-1">{isInfo ? `Contact this processor · ${processorName}` : processorName}</p>
+            <h2 className="text-xl font-roca text-brand-green">
+              {isInfo ? 'Request info' : isOnboarding ? 'Schedule Online' : 'Request scheduling'}
+            </h2>
+            <p className="text-sm text-stone-500 mt-1">{processorName}</p>
           </div>
           <button
             onClick={handleClose}
@@ -217,9 +227,11 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
             <CheckCircle2 className="h-12 w-12 text-brand-orange mx-auto mb-4" />
             <h3 className="text-lg font-bold text-brand-green mb-2">Request received</h3>
             <p className="text-stone-600 mb-6">
-              {isInfo
-                ? `Thanks — we received your info request for ${processorName} and will follow up at ${email}.`
-                : `Thanks — we'll reach out to ${processorName} on your behalf and follow up with you at ${email}.`}
+              {isOnboarding
+                ? `Thanks — we received your scheduling request for ${processorName} and will follow up at ${email}.`
+                : isInfo
+                  ? `Thanks — we received your info request for ${processorName} and will follow up at ${email}.`
+                  : `Thanks — we'll reach out to ${processorName} on your behalf and follow up with you at ${email}.`}
             </p>
             <button
               onClick={handleClose}
@@ -231,9 +243,11 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
             <p className="text-sm text-stone-600">
-              {isInfo
-                ? `Share what you need from ${processorName}. Farmshare will follow up within 1–2 business days.`
-                : `Share what you need and we'll get back to you within 1–2 business days.`}
+              {isOnboarding
+                ? `Farmshare will handle this request with ${processorName} while their online calendar is being set up. We'll follow up within 1–2 business days.`
+                : isInfo
+                  ? `Share what you need from ${processorName}. Farmshare will follow up within 1–2 business days.`
+                  : `Share what you need and we'll get back to you within 1–2 business days.`}
             </p>
             {isInfo && processorPhone && (
               <p className="text-sm text-stone-700">
@@ -273,29 +287,46 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="timing-select" className="block text-sm font-medium text-stone-700">
-                When do you need it? <span className="text-red-500">*</span>
-              </label>
-              <select
-                id="timing-select"
-                required
-                value={timing}
-                onChange={(e) => setTiming(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-stone-200 rounded-lg text-stone-700 focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer"
-              >
-                <option value="" disabled>Select a month…</option>
-                {TIMING_OPTIONS.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
-            </div>
+            {isOnboarding ? (
+              <div className="space-y-1.5">
+                <label htmlFor="preferred-dates" className="block text-sm font-medium text-stone-700">
+                  Preferred dates <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="preferred-dates"
+                  type="text"
+                  required
+                  value={preferredDates}
+                  onChange={(e) => setPreferredDates(e.target.value)}
+                  placeholder="e.g. the first two weeks of March"
+                  className="w-full px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange"
+                />
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <label htmlFor="timing-select" className="block text-sm font-medium text-stone-700">
+                  When do you need it? <span className="text-red-500">*</span>
+                </label>
+                <select
+                  id="timing-select"
+                  required
+                  value={timing}
+                  onChange={(e) => setTiming(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-stone-200 rounded-lg text-stone-700 focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer"
+                >
+                  <option value="" disabled>Select a month…</option>
+                  {TIMING_OPTIONS.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <hr className="border-stone-100" />
 
             <div className="space-y-1.5">
               <label className="block text-sm font-medium text-stone-700">
-                Your name <span className="text-red-500">*</span>
+                {isOnboarding ? 'Farmer name' : 'Your name'} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -357,15 +388,17 @@ export default function RequestSchedulingModal({ open, onClose, processorSlug, p
               className="w-full bg-brand-orange text-white py-3 rounded-lg font-bold hover:bg-brand-yellow transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Send className="h-4 w-4" />
-              {submitting ? 'Submitting…' : isInfo ? 'Send info request' : 'Send scheduling request'}
+              {submitting ? 'Submitting…' : isOnboarding ? 'Send scheduling request' : isInfo ? 'Send info request' : 'Send scheduling request'}
             </button>
 
-            <p className="text-xs text-stone-500 text-center">
-              Need to book right now?{' '}
-              <a href="/find-a-processor?online=true" className="text-brand-green font-semibold hover:underline">
-                See processors with online scheduling →
-              </a>
-            </p>
+            {!isOnboarding && (
+              <p className="text-xs text-stone-500 text-center">
+                Need to book right now?{' '}
+                <a href="/find-a-processor?online=true" className="text-brand-green font-semibold hover:underline">
+                  See processors with online scheduling →
+                </a>
+              </p>
+            )}
           </form>
         )}
       </div>

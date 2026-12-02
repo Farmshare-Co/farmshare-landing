@@ -202,7 +202,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "37389948483"
+    "hubspotId": "37389948483",
+    "partnerPageLive": true
   },
   {
     "name": "A&H Custom Processing",
@@ -331,7 +332,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "23214914962"
+    "hubspotId": "23214914962",
+    "partnerPageLive": true
   },
   {
     "name": "Tri-Town Packing & Adirondack Smoked Meats",
@@ -825,7 +827,8 @@
       "store",
       "establishment"
     ],
-    "hubspotId": "32696263849"
+    "hubspotId": "32696263849",
+    "partnerPageLive": true
   },
   {
     "name": "Beck Ranch",
@@ -891,7 +894,8 @@
     "lat": 37.618307,
     "lng": -87.47289380000001,
     "partnerSlug": "beef-bacon-calhoun-ky",
-    "hubspotId": "59131230602"
+    "hubspotId": "59131230602",
+    "partnerPageLive": true
   },
   {
     "name": "Bellingar Packing",
@@ -1017,7 +1021,8 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "20397058310"
+    "hubspotId": "20397058310",
+    "partnerPageLive": false
   },
   {
     "name": "Big Sky Butcher",
@@ -1148,7 +1153,8 @@
       "establishment"
     ],
     "description": "Bingham’s Custom Meats is a meat processor in North Morgan, UT, rated 4.9 stars across 846 Google reviews. Customers highlight their friendly staff. Common review themes include smoked meats and bacon.",
-    "hubspotId": "58661397763"
+    "hubspotId": "58661397763",
+    "partnerPageLive": true
   },
   {
     "name": "Birkner's Meat Processing",
@@ -1621,7 +1627,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "21402351289"
+    "hubspotId": "21402351289",
+    "partnerPageLive": true
   },
   {
     "name": "Byron Center Meats",
@@ -1712,7 +1719,8 @@
       "establishment"
     ],
     "partnerSlug": "c-j-meats-minerva-oh",
-    "hubspotId": "46272025992"
+    "hubspotId": "46272025992",
+    "partnerPageLive": false
   },
   {
     "name": "Southern Cuts Processing & Meat Market",
@@ -2166,7 +2174,8 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "22293225617"
+    "hubspotId": "22293225617",
+    "partnerPageLive": true
   },
   {
     "name": "Christiaens Meats",
@@ -2252,7 +2261,8 @@
       "establishment"
     ],
     "partnerSlug": "chug-springs-butchery",
-    "hubspotId": "31833618725"
+    "hubspotId": "31833618725",
+    "partnerPageLive": false
   },
   {
     "name": "Circle P Processing LLC",
@@ -2541,7 +2551,8 @@
       "service",
       "establishment"
     ],
-    "partnerSlug": "country-meats-cataldo-id"
+    "partnerSlug": "country-meats-cataldo-id",
+    "partnerPageLive": true
   },
   {
     "name": "Country Village Meats",
@@ -2840,7 +2851,8 @@
       "store",
       "establishment"
     ],
-    "hubspotId": "56048197556"
+    "hubspotId": "56048197556",
+    "partnerPageLive": true
   },
   {
     "name": "Cypress Valley Meat Company",
@@ -2925,7 +2937,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "18999845731"
+    "hubspotId": "18999845731",
+    "partnerPageLive": true
   },
   {
     "name": "D&M Meats LLC",
@@ -3176,7 +3189,8 @@
       "store",
       "establishment"
     ],
-    "hubspotId": "52980631157"
+    "hubspotId": "52980631157",
+    "partnerPageLive": true
   },
   {
     "name": "Deary Butcher Shop",
@@ -3553,7 +3567,8 @@
       "establishment"
     ],
     "partnerSlug": "double-l-processing-ny",
-    "hubspotId": "58295574549"
+    "hubspotId": "58295574549",
+    "partnerPageLive": false
   },
   {
     "name": "Dutch Valley Meats, Inc.",
@@ -3637,7 +3652,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "56468725385"
+    "hubspotId": "56468725385",
+    "partnerPageLive": true
   },
   {
     "name": "East Texas Beef Processors",
@@ -4123,7 +4139,8 @@
     "partnerSlug": "flint-packers-andersonville-ga",
     "zip": "31068",
     "phone": "(478) 258-0027",
-    "hubspotId": "20396935478"
+    "hubspotId": "20396935478",
+    "partnerPageLive": true
   },
   {
     "name": "Flying W Farms LLC",
@@ -4213,7 +4230,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "56468725930"
+    "hubspotId": "56468725930",
+    "partnerPageLive": true
   },
   {
     "name": "Fort Sumner Processing",
@@ -4966,7 +4984,8 @@
       "establishment"
     ],
     "partnerSlug": "hatchs-custom-meat-cutting-llc-crystal-me",
-    "hubspotId": "59248814597"
+    "hubspotId": "59248814597",
+    "partnerPageLive": false
   },
   {
     "name": "Haun's Meat and Sausage LLC",
@@ -5681,7 +5700,8 @@
       "establishment"
     ],
     "partnerSlug": "stilson-abattoir-brooklet-ga",
-    "hubspotId": "58442664625"
+    "hubspotId": "58442664625",
+    "partnerPageLive": false
   },
   {
     "name": "Hwy 10 Processing",
@@ -6818,7 +6838,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "23216153006"
+    "hubspotId": "23216153006",
+    "partnerPageLive": false
   },
   {
     "name": "Lone Crow Meat Processing",
@@ -6854,7 +6875,8 @@
       "store",
       "establishment"
     ],
-    "hubspotId": "23213896471"
+    "hubspotId": "23213896471",
+    "partnerPageLive": false
   },
   {
     "name": "Looped Square Meat Co.",
@@ -6940,7 +6962,8 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "49318457452"
+    "hubspotId": "49318457452",
+    "partnerPageLive": true
   },
   {
     "name": "Manley Meats",
@@ -8165,7 +8188,8 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "20397197748"
+    "hubspotId": "20397197748",
+    "partnerPageLive": true
   },
   {
     "name": "Myers Brothers Custom Btchrng",
@@ -9435,7 +9459,8 @@
       "store",
       "establishment"
     ],
-    "hubspotId": "48949570384"
+    "hubspotId": "48949570384",
+    "partnerPageLive": true
   },
   {
     "name": "Percival Packing",
@@ -9725,7 +9750,8 @@
       "establishment"
     ],
     "website": "https://www.pottsmeats.com/",
-    "hubspotId": "53948656037"
+    "hubspotId": "53948656037",
+    "partnerPageLive": true
   },
   {
     "name": "Powell Meat Co",
@@ -10106,7 +10132,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "57248583046"
+    "hubspotId": "57248583046",
+    "partnerPageLive": true
   },
   {
     "name": "Real Kansas Meats",
@@ -10395,7 +10422,8 @@
     "lat": 37.2633188,
     "lng": -108.0468774,
     "partnerSlug": "rocky-mountain-meats-cortez-co",
-    "hubspotId": "23224146732"
+    "hubspotId": "23224146732",
+    "partnerPageLive": false
   },
   {
     "name": "Rooney's Meat Shop, LLC.",
@@ -10599,7 +10627,8 @@
       "service",
       "establishment"
     ],
-    "hubspotId": "52571540053"
+    "hubspotId": "52571540053",
+    "partnerPageLive": true
   },
   {
     "name": "S&S Meats",
@@ -10889,7 +10918,8 @@
       "establishment"
     ],
     "partnerSlug": "shale-spring-meats-clyde-ny",
-    "hubspotId": "20396379018"
+    "hubspotId": "20396379018",
+    "partnerPageLive": false
   },
   {
     "name": "Sharp Custom Cutting Inc",
@@ -11021,7 +11051,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "31833617770"
+    "hubspotId": "31833617770",
+    "partnerPageLive": true
   },
   {
     "name": "Skoglund Meats & Locker",
@@ -11240,7 +11271,8 @@
       "establishment"
     ],
     "partnerSlug": "sorgs-darien-wi",
-    "hubspotId": "56245958227"
+    "hubspotId": "56245958227",
+    "partnerPageLive": false
   },
   {
     "name": "South Canadian Meats, LLC",
@@ -11327,7 +11359,8 @@
       "establishment"
     ],
     "partnerSlug": "southside-meats-avon-sd",
-    "hubspotId": "52624227650"
+    "hubspotId": "52624227650",
+    "partnerPageLive": true
   },
   {
     "name": "Spruce Hill Meats LLC",
@@ -11374,7 +11407,8 @@
       "establishment"
     ],
     "partnerSlug": "spruce-hill-meats-llc-bowman-nd",
-    "hubspotId": "48895785252"
+    "hubspotId": "48895785252",
+    "partnerPageLive": false
   },
   {
     "name": "St. Anthony Meats",
@@ -11836,7 +11870,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "31490445725"
+    "hubspotId": "31490445725",
+    "partnerPageLive": true
   },
   {
     "name": "Superior Meats Inc.",
@@ -12220,7 +12255,8 @@
       "establishment"
     ],
     "partnerSlug": "the-stockyards-packing-company-oxford-oh",
-    "hubspotId": "38837720400"
+    "hubspotId": "38837720400",
+    "partnerPageLive": false
   },
   {
     "name": "Thomas Cattle Company",
@@ -12415,7 +12451,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "20397150006"
+    "hubspotId": "20397150006",
+    "partnerPageLive": false
   },
   {
     "name": "UP Products LLC",
@@ -12668,11 +12705,13 @@
     "partnerFacilities": [
       {
         "slug": "weimer-meats-usda-bradenville-pa",
-        "label": "USDA facility"
+        "label": "USDA facility",
+        "partnerPageLive": false
       },
       {
         "slug": "weimer-meats-custom-new-alexandria-pa",
-        "label": "Custom facility"
+        "label": "Custom facility",
+        "partnerPageLive": true
       }
     ],
     "googleMapsUri": "https://maps.google.com/?cid=2790400851156888241&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
@@ -12698,7 +12737,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "hubspotId": "23216618665"
+    "hubspotId": "23216618665",
+    "partnerPageLive": true
   },
   {
     "name": "Wells Jenkins & Wells",
@@ -12907,7 +12947,8 @@
       "establishment"
     ],
     "description": "Westcliffe Meats is a meat processor in Westcliffe, CO, rated 4.6 stars across 22 Google reviews. Customers highlight their friendly staff and clean facility. Common review themes include bacon.",
-    "hubspotId": "23213896335"
+    "hubspotId": "23213896335",
+    "partnerPageLive": true
   },
   {
     "name": "Western Heritage Meat Company",
@@ -14014,7 +14055,8 @@
     ],
     "description": "B & R Meat Processing is a meat processor in Winslow, AR, rated 4.2 stars across 58 Google reviews. Customers highlight their quick turnaround. Common review themes include custom sausage and taxidermy.",
     "partnerSlug": "b-and-r-meat-processing-winslow-ar",
-    "hubspotId": "23218137865"
+    "hubspotId": "23218137865",
+    "partnerPageLive": false
   },
   {
     "name": "Calhoun meat processing",
@@ -27406,7 +27448,8 @@
     ],
     "description": "One Sixty Processing | 160 Processing is a meat processor in Shawnee, OK, rated 4.8 stars across 69 Google reviews. Customers highlight their friendly staff.",
     "partnerSlug": "one-sixty-processing-shawnee-ok",
-    "hubspotId": "59044834737"
+    "hubspotId": "59044834737",
+    "partnerPageLive": false
   },
   {
     "name": "Fifth Avenue Processing & Retail",
@@ -30937,7 +30980,8 @@
       "establishment"
     ],
     "description": "P3 Custom Meats is a meat processor in Dunlap, TN, rated 4.8 stars across 66 Google reviews. Customers highlight their quick turnaround, professional service, and family-owned operation. Common review themes include wild game processing and hunting season slots.",
-    "hubspotId": "59180366345"
+    "hubspotId": "59180366345",
+    "partnerPageLive": false
   },
   {
     "name": "Whitleyville Station",
@@ -35519,7 +35563,8 @@
     ],
     "description": "Farm Country Butchery is a meat processor in Conrath, WI, rated 4.7 stars across 19 Google reviews. Customers highlight their friendly staff.",
     "partnerSlug": "farm-country-butchery-conrath-wi",
-    "hubspotId": "57102543687"
+    "hubspotId": "57102543687",
+    "partnerPageLive": false
   },
   {
     "name": "Contentnea Farms",
@@ -35562,7 +35607,8 @@
     ],
     "description": "Contentnea Farms is a meat processor in Walstonburg, NC, rated 5 stars across 49 Google reviews. Customers highlight their friendly staff, knowledgeable staff, and clean facility. Common review themes include smoked meats, bacon, and custom cuts.",
     "partnerSlug": "contentnea-farms-walstonburg-nc",
-    "hubspotId": "54489433479"
+    "hubspotId": "54489433479",
+    "partnerPageLive": false
   },
   {
     "name": "Pete's Custom Meats LLC",
@@ -35651,7 +35697,8 @@
     ],
     "description": "Smokey Ridge Meats is a meat processor in Chewelah, WA, rated 4.2 stars across 39 Google reviews. Common review themes include bacon.",
     "partnerSlug": "smokey-ridge-meats-chewelah-wa",
-    "hubspotId": "23211361665"
+    "hubspotId": "23211361665",
+    "partnerPageLive": false
   },
   {
     "name": "Mad Dog Ranch",
@@ -35685,7 +35732,8 @@
     ],
     "description": "MD Meats is a meat processor in Bliss, ID, rated 5 stars across 17 Google reviews. Customers highlight their quick turnaround and family-owned operation. Common review themes include wild game processing.",
     "partnerSlug": "mad-dog-ranch-bliss-id",
-    "hubspotId": "53176779438"
+    "hubspotId": "53176779438",
+    "partnerPageLive": true
   },
   {
     "name": "Vermont Livestock Slaughter",
@@ -35719,7 +35767,8 @@
     ],
     "description": "Vermont Livestock Slaughter & Processing is a family-owned business whose goal is to provide our customers with the best quality and service possible. Our USDA-inspected facility is equipped to butcher and process beef, lamb and pork according to your specifications.\n\nWhether you are a private individual with a few head each year or a commercial producer who requires multiple animals processed on a regular basis, our professional and experienced staff are dedicated to giving each of you the personal attention you deserve. And we are conveniently located just off of Route 7 in Ferrisburgh.\n\nPrivate labeling is now available as part of Vermont Livestock S & P services, so let us help you bring your federally inspected meat directly to market with your own custom label for resale.",
     "hubspotId": "23217829229",
-    "partnerSlug": "vermont-livestock-ferrisburgh-vt"
+    "partnerSlug": "vermont-livestock-ferrisburgh-vt",
+    "partnerPageLive": false
   },
   {
     "name": "Lone Crow Ranch",
@@ -35854,7 +35903,8 @@
     ],
     "description": "Northeast Kingdom Processing is a meat processor in St Johnsbury, VT, rated 4.7 stars across 23 Google reviews. Customers highlight their friendly staff, knowledgeable staff, and professional service. Common review themes include custom sausage.",
     "partnerSlug": "north-east-kingdom-processing",
-    "hubspotId": "23212380254"
+    "hubspotId": "23212380254",
+    "partnerPageLive": false
   },
   {
     "name": "Q Bar S Custom Meats",
@@ -35945,7 +35995,8 @@
     ],
     "description": "Feddes Family Meats is a meat processor in Manhattan, MT, rated 4.5 stars across 58 Google reviews. Customers highlight their friendly staff, clean facility, and fair pricing.",
     "partnerSlug": "feddes-family-meats",
-    "hubspotId": "43402841951"
+    "hubspotId": "43402841951",
+    "partnerPageLive": false
   },
   {
     "name": "Lazy J Meats",
@@ -36087,7 +36138,8 @@
     "zip": "59019",
     "phone": "(406) 322-5666",
     "lat": 45.671174497183,
-    "lng": -109.279458074197
+    "lng": -109.279458074197,
+    "partnerPageLive": false
   },
   {
     "name": "Stockman's Processing",
@@ -36105,7 +36157,8 @@
     "zip": "85637",
     "phone": "(520) 455-9317",
     "lat": 31.709272648228,
-    "lng": -110.709402184639
+    "lng": -110.709402184639,
+    "partnerPageLive": false
   },
   {
     "name": "Busy Bones Butcher, LLC",
@@ -36150,7 +36203,8 @@
       "establishment"
     ],
     "description": "Busy Bones Butcher, LLC is a meat processor in Cozad, NE, rated 4.9 stars across 50 Google reviews. Customers highlight their friendly staff and clean facility. Common review themes include custom sausage and smoked meats.",
-    "hubspotId": "57145090581"
+    "hubspotId": "57145090581",
+    "partnerPageLive": false
   },
   {
     "name": "Red River Meats",
@@ -36239,7 +36293,8 @@
       "service",
       "establishment"
     ],
-    "partnerSlug": "herring-brothers-meats-retail-store-guilford-me"
+    "partnerSlug": "herring-brothers-meats-retail-store-guilford-me",
+    "partnerPageLive": false
   },
   {
     "name": "Lawton Meat Processing",
@@ -36257,7 +36312,8 @@
     "zip": "73501",
     "phone": "(580) 353-6448",
     "lat": 34.60154365606,
-    "lng": -98.381493181361
+    "lng": -98.381493181361,
+    "partnerPageLive": false
   },
   {
     "name": "New England Meat Company",
@@ -36277,6 +36333,7 @@
     "phone": "(860) 684-3505",
     "website": "https://newenglandmeatco.com",
     "lat": 41.9683560909,
-    "lng": -72.28714082789
+    "lng": -72.28714082789,
+    "partnerPageLive": false
   }
 ]

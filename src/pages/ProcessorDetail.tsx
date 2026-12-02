@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { MapPin, Calendar, ArrowLeft, ExternalLink, Globe, CheckCircle2, Send, Phone, Star, Clock, Map as MapIcon } from 'lucide-react';
-import { processors, stateNames, partnerSlugFor, partnerFacilitiesFor, showsPartnerBooking, type Processor } from '../data/processors';
+import { processors, stateNames, showsPartnerBooking, type Processor } from '../data/processors';
 import { processorAboutContent } from '../data/processorAboutContent';
 import { displayLocation } from '../lib/listingPlace.mjs';
 import { displayedProse } from '../lib/listingProse.mjs';
+import {
+  bookingFacilities,
+  bookingMode,
+  formatPhoneLabel,
+  liveBookingFacilities,
+  partnerBookingHref,
+  telDigits,
+} from '../lib/bookingMode.mjs';
 import RequestSchedulingModal from '../components/RequestSchedulingModal';
 
 function initialsFor(name: string): string {
@@ -96,42 +104,61 @@ function GoogleReviews({ name, location, rating, count }: { name: string; locati
 
 const bookingCtaClass = 'bg-brand-orange text-white text-lg px-8 py-4 rounded-lg hover:bg-brand-yellow transition-colors inline-flex items-center font-bold';
 
-function partnerBookingHref(slug: string): string {
-  return `https://partners.farmshare.co/processors/${slug}?ref=farmshare-directory`;
-}
-
-function BookingCtas({ processor, variant }: { processor: Processor; variant: 'hero' | 'footer' }) {
-  const facilities = partnerFacilitiesFor(processor);
-  if (facilities.length > 1) {
-    return (
+function BookingCtas({ processor, variant, onOnboarding }: { processor: Processor; variant: 'hero' | 'footer'; onOnboarding: () => void }) {
+  const live = liveBookingFacilities(processor);
+  const unpublished = bookingFacilities(processor).filter((facility: { partnerPageLive: boolean }) => !facility.partnerPageLive);
+  return (
+    <div className="flex flex-col items-center gap-3">
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-        {facilities.map((f) => (
+        {live.map((facility: { slug: string; label: string }) => (
           <a
-            key={f.slug}
-            href={partnerBookingHref(f.slug)}
+            key={facility.slug}
+            href={partnerBookingHref(facility.slug)}
             target="_blank"
             rel="noopener noreferrer"
             className={bookingCtaClass}
           >
             <Calendar className="mr-2 h-5 w-5" />
-            {variant === 'hero' ? `Schedule — ${f.label}` : `${f.label} dates`}
+            {facility.label
+              ? (variant === 'hero' ? `Schedule — ${facility.label}` : `${facility.label} dates`)
+              : (variant === 'hero' ? 'Schedule Online' : 'View Available Dates')}
             <ExternalLink className="ml-2 h-4 w-4" />
           </a>
         ))}
+        {unpublished.map((facility: { slug: string; label: string }) => (
+          <button
+            key={facility.slug}
+            type="button"
+            onClick={onOnboarding}
+            className={bookingCtaClass}
+          >
+            <Calendar className="mr-2 h-5 w-5" />
+            {facility.label ? `Schedule Online — ${facility.label}` : 'Schedule Online'}
+          </button>
+        ))}
       </div>
-    );
-  }
+    </div>
+  );
+}
+
+function OnboardingCtas({ processor, onRequest, tone }: { processor: Processor; onRequest: () => void; tone: 'onGreen' | 'onWhite' }) {
+  const digits = telDigits(processor.phone);
+  const phoneClass = tone === 'onGreen'
+    ? 'text-white/90 hover:text-white'
+    : 'text-brand-green hover:text-brand-orange';
   return (
-    <a
-      href={partnerBookingHref(facilities[0].slug)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={bookingCtaClass}
-    >
-      <Calendar className="mr-2 h-5 w-5" />
-      {variant === 'hero' ? 'Schedule Online' : 'View Available Dates'}
-      <ExternalLink className="ml-2 h-4 w-4" />
-    </a>
+    <div className="flex flex-col items-center gap-3">
+      <button type="button" onClick={onRequest} className={bookingCtaClass}>
+        <Calendar className="mr-2 h-5 w-5" />
+        Schedule Online
+      </button>
+      {digits && (
+        <a href={`tel:${digits}`} className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${phoneClass}`}>
+          <Phone className="h-4 w-4" />
+          Call {formatPhoneLabel(processor.phone)}
+        </a>
+      )}
+    </div>
   );
 }
 
@@ -171,8 +198,7 @@ function ScheduleRequestButton({ onClick }: { onClick: () => void }) {
 export default function ProcessorDetail() {
   const { stateSlug: slug } = useParams<{ stateSlug: string }>();
   const processor = processors.find(p => p.slug === slug);
-  const [requestOpen, setRequestOpen] = useState(false);
-  const isCustomer = processor?.status === 'customer';
+  const [requestIntent, setRequestIntent] = useState<'schedule' | 'info' | 'onboarding' | null>(null);
 
   useEffect(() => {
     if (!processor) return;
@@ -185,6 +211,8 @@ export default function ProcessorDetail() {
     document.title = `${processor.name} — Custom Meat Processor in ${city ? `${city}, ` : ''}${stateFull} | Farmshare`;
 
     const bookable = showsPartnerBooking(processor);
+    const mode = bookingMode(processor);
+    const liveSlug = liveBookingFacilities(processor)[0]?.slug;
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       const action = bookable
@@ -214,12 +242,12 @@ export default function ProcessorDetail() {
       },
       "url": `https://farmshare.co/find-a-processor/${processor.slug}`,
       "image": processor.logo || "https://farmshare.co/og-image.png",
-      ...(bookable ? {
+      ...(mode === 'direct' && liveSlug ? {
         "potentialAction": {
           "@type": "ReserveAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": `https://partners.farmshare.co/processors/${partnerSlugFor(processor)}`,
+            "urlTemplate": `https://partners.farmshare.co/processors/${liveSlug}`,
             "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
           },
           "result": {
@@ -261,7 +289,8 @@ export default function ProcessorDetail() {
   const city = /^\d/.test(rawCity) ? '' : rawCity;
   const stateFull = stateNames[processor.state] || processor.state;
   const bookable = showsPartnerBooking(processor);
-  const infoRequest = isCustomer && processor.hasPartnerPage === false;
+  const mode = bookingMode(processor);
+  const infoRequest = mode === 'info';
   const content = processorAboutContent[processor.slug];
   const prose = displayedProse({
     description: processor.description,
@@ -315,12 +344,14 @@ export default function ProcessorDetail() {
                 )}
               </div>
             )}
-            {bookable ? (
-              <BookingCtas processor={processor} variant="hero" />
+            {mode === 'direct' ? (
+              <BookingCtas processor={processor} variant="hero" onOnboarding={() => setRequestIntent('onboarding')} />
+            ) : mode === 'onboarding' ? (
+              <OnboardingCtas processor={processor} onRequest={() => setRequestIntent('onboarding')} tone="onGreen" />
             ) : infoRequest ? (
-              <InfoRequestCtas processor={processor} onRequest={() => setRequestOpen(true)} tone="onGreen" />
+              <InfoRequestCtas processor={processor} onRequest={() => setRequestIntent('info')} tone="onGreen" />
             ) : (
-              <ScheduleRequestButton onClick={() => setRequestOpen(true)} />
+              <ScheduleRequestButton onClick={() => setRequestIntent('schedule')} />
             )}
           </div>
         </div>
@@ -492,12 +523,14 @@ export default function ProcessorDetail() {
               )}
 
               <div className="text-center">
-                {bookable ? (
-                  <BookingCtas processor={processor} variant="footer" />
+                {mode === 'direct' ? (
+                  <BookingCtas processor={processor} variant="footer" onOnboarding={() => setRequestIntent('onboarding')} />
+                ) : mode === 'onboarding' ? (
+                  <OnboardingCtas processor={processor} onRequest={() => setRequestIntent('onboarding')} tone="onWhite" />
                 ) : infoRequest ? (
-                  <InfoRequestCtas processor={processor} onRequest={() => setRequestOpen(true)} tone="onWhite" />
+                  <InfoRequestCtas processor={processor} onRequest={() => setRequestIntent('info')} tone="onWhite" />
                 ) : (
-                  <ScheduleRequestButton onClick={() => setRequestOpen(true)} />
+                  <ScheduleRequestButton onClick={() => setRequestIntent('schedule')} />
                 )}
               </div>
             </div>
@@ -510,9 +543,13 @@ export default function ProcessorDetail() {
               <p className="text-stone-700 mb-4">
                 Looking for a meat processor {city ? `near ${city}, ${stateFull}` : `in ${stateFull}`}? {processor.name} offers custom {processor.species.length > 0 ? `${processor.species.join(', ').replace(/, ([^,]*)$/, ' and $1').toLowerCase()} ` : ''}processing{bookable ? ' with modern tools that make the experience easier for farmers and ranchers' : ' for farmers and ranchers in the region'}.
               </p>
-              {bookable ? (
+              {mode === 'direct' ? (
                 <p className="text-stone-700 mb-4">
                   Instead of playing phone tag to book a harvest slot, you can schedule online through Farmshare. Submit your cut sheet digitally from your phone—no more handwriting instructions on paper. And you'll get automatic text and email updates on your order status from drop-off to pickup.
+                </p>
+              ) : mode === 'onboarding' ? (
+                <p className="text-stone-700 mb-4">
+                  Schedule Online sends your preferred dates to Farmshare. The team handles the request with {processor.name} while the plant's online calendar is being set up.{processor.phone ? ` You can also call the plant at ${formatPhoneLabel(processor.phone)}.` : ''}
                 </p>
               ) : infoRequest ? (
                 <p className="text-stone-700 mb-4">
@@ -532,12 +569,12 @@ export default function ProcessorDetail() {
       </section>
 
       <RequestSchedulingModal
-        open={requestOpen}
-        onClose={() => setRequestOpen(false)}
+        open={requestIntent !== null}
+        onClose={() => setRequestIntent(null)}
         processorSlug={processor.slug}
         processorName={processor.name}
-        intent={infoRequest ? 'info' : 'schedule'}
-        processorPhone={infoRequest ? processor.phone : undefined}
+        intent={requestIntent ?? 'schedule'}
+        processorPhone={processor.phone}
       />
     </div>
   );

@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom';
 import { APIProvider, Map, AdvancedMarker, InfoWindow, Pin, useMap } from '@vis.gl/react-google-maps';
 import { MarkerClusterer } from '@googlemaps/markerclusterer';
 import type { Marker } from '@googlemaps/markerclusterer';
-import { MapPin, Calendar, ChevronRight, CheckCircle2, Send, X } from 'lucide-react';
+import { MapPin, CheckCircle2, X } from 'lucide-react';
 import { showsPartnerBooking, type Processor } from '../data/processors';
 import { displayLocation } from '../lib/listingPlace.mjs';
+import ProcessorBookingAction, { type RequestIntent } from './ProcessorBookingAction';
 
 interface Props {
   processors: Processor[];
   userLocation?: { lat: number; lng: number } | null;
   /** Clamp max zoom level when auto-fitting to markers (1 marker => zooms too far). */
   maxZoomOnFit?: number;
+  onRequest: (processor: Processor, intent: RequestIntent) => void;
 }
 
 const DEFAULT_CENTER = { lat: 39.5, lng: -98.35 };
@@ -26,7 +28,7 @@ const CONUS_BOUNDS = {
   east: -66.5,  // East coast
 };
 
-export default function ProcessorMap({ processors, userLocation, maxZoomOnFit = 10 }: Props) {
+export default function ProcessorMap({ processors, userLocation, maxZoomOnFit = 10, onRequest }: Props) {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
   const points = useMemo(
@@ -57,7 +59,7 @@ export default function ProcessorMap({ processors, userLocation, maxZoomOnFit = 
           disableDefaultUI={false}
           clickableIcons={false}
         >
-          <ClusteredMarkers points={points} userLocation={userLocation} maxZoomOnFit={maxZoomOnFit} />
+          <ClusteredMarkers points={points} userLocation={userLocation} maxZoomOnFit={maxZoomOnFit} onRequest={onRequest} />
         </Map>
 
         {/* Legend */}
@@ -88,9 +90,10 @@ interface ClusteredProps {
   points: (Processor & { lat: number; lng: number })[];
   userLocation?: { lat: number; lng: number } | null;
   maxZoomOnFit: number;
+  onRequest: (processor: Processor, intent: RequestIntent) => void;
 }
 
-function ClusteredMarkers({ points, userLocation, maxZoomOnFit }: ClusteredProps) {
+function ClusteredMarkers({ points, userLocation, maxZoomOnFit, onRequest }: ClusteredProps) {
   const map = useMap();
   const [selected, setSelected] = useState<(Processor & { lat: number; lng: number }) | null>(null);
   const [markers, setMarkers] = useState<Record<string, Marker>>({});
@@ -218,7 +221,12 @@ function ClusteredMarkers({ points, userLocation, maxZoomOnFit }: ClusteredProps
                 />
               )}
               <div className="min-w-0">
-                <h3 className="font-bold text-brand-green text-sm leading-tight">{selected.name}</h3>
+                <Link
+                  to={`/find-a-processor/${selected.slug}`}
+                  className="font-bold text-brand-green text-sm leading-tight hover:text-brand-orange"
+                >
+                  {selected.name}
+                </Link>
                 <div className="flex items-center text-stone-500 text-xs mt-0.5">
                   <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
                   {displayLocation(selected)}
@@ -242,34 +250,11 @@ function ClusteredMarkers({ points, userLocation, maxZoomOnFit }: ClusteredProps
               </div>
             )}
 
-            <Link
-              to={`/find-a-processor/${selected.slug}`}
-              className={`flex items-center justify-between text-xs font-semibold rounded-md px-2 py-1.5 transition-colors ${
-                showsPartnerBooking(selected)
-                  ? 'bg-brand-green text-white hover:bg-brand-green/90'
-                  : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
-              }`}
-            >
-              <span className="inline-flex items-center">
-                {showsPartnerBooking(selected) ? (
-                  <>
-                    <Calendar className="h-3 w-3 mr-1.5" />
-                    Book now
-                  </>
-                ) : selected.hasPartnerPage === false ? (
-                  <>
-                    <Send className="h-3 w-3 mr-1.5" />
-                    Request info
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-3 w-3 mr-1.5" />
-                    Send scheduling request
-                  </>
-                )}
-              </span>
-              <ChevronRight className="h-3 w-3" />
-            </Link>
+            <ProcessorBookingAction
+              processor={selected}
+              size="map"
+              onRequest={onRequest}
+            />
           </div>
         </InfoWindow>
       )}

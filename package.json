@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "sync-network-stats": "node scripts/sync-network-stats.mjs",
     "sync-customer-logos": "node scripts/sync-customer-logos.mjs",
-    "test": "node --test scripts/network-stats-lib.test.mjs scripts/customer-logos-lib.test.mjs scripts/customer-snapshot.test.mjs scripts/listing-profile.test.mjs",
+    "sync-partner-pages": "node scripts/sync-partner-pages.mjs",
+    "test": "node --test scripts/network-stats-lib.test.mjs scripts/customer-logos-lib.test.mjs scripts/customer-snapshot.test.mjs scripts/listing-profile.test.mjs scripts/booking-mode.test.mjs scripts/partner-pages-lib.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

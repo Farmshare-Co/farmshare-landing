@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { MapPin, Search, Calendar, Filter, ChevronDown, ChevronRight, Map as MapIcon, List, Navigation, X, CheckCircle2, Send } from 'lucide-react';
+import { MapPin, Search, Calendar, Filter, ChevronDown, Map as MapIcon, List, Navigation, X, CheckCircle2 } from 'lucide-react';
 import { processors, stateNames, showsPartnerBooking, type Processor } from '../data/processors';
 import { displayLocation } from '../lib/listingPlace.mjs';
 import ProcessorMap from '../components/ProcessorMap';
+import ProcessorBookingAction, { type RequestIntent } from '../components/ProcessorBookingAction';
+import RequestSchedulingModal from '../components/RequestSchedulingModal';
 import { useUserLocation, distanceMiles } from '../hooks/useUserLocation';
 
 // Derive unique states sorted alphabetically
@@ -48,6 +50,7 @@ export default function FindProcessor() {
   const [selectedState, setSelectedState] = useState('All States');
   const [selectedSpecies, setSelectedSpecies] = useState(initialSpecies);
   const [onlineOnly, setOnlineOnly] = useState(searchParams.get('online') === 'true');
+  const [request, setRequest] = useState<{ processor: Processor; intent: RequestIntent } | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [view, setView] = useState<'list' | 'map'>('map');
   const PAGE_SIZE = 24;
@@ -320,7 +323,13 @@ export default function FindProcessor() {
             </div>
 
             {/* Map View */}
-            {view === 'map' && <ProcessorMap processors={filtered} userLocation={userLoc.location} />}
+            {view === 'map' && (
+              <ProcessorMap
+                processors={filtered}
+                userLocation={userLoc.location}
+                onRequest={(processor, intent) => setRequest({ processor, intent })}
+              />
+            )}
 
             {userLoc.error && (
               <p className="text-sm text-red-600 mb-4">{userLoc.error}</p>
@@ -330,12 +339,14 @@ export default function FindProcessor() {
             {view === 'list' && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {visible.map((processor, index) => (
-                <Link
+                <article
                   key={index}
-                  to={`/find-a-processor/${processor.slug}`}
                   className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col h-full"
                 >
-                  <div className="p-6 flex flex-col flex-1">
+                  <Link
+                    to={`/find-a-processor/${processor.slug}`}
+                    className="p-6 pb-0 flex flex-col flex-1"
+                  >
                     <div className="flex items-start gap-4 mb-4">
                       <ProcessorLogo processor={processor} />
                       <div className="flex-1 min-w-0">
@@ -358,7 +369,6 @@ export default function FindProcessor() {
                       </div>
                     </div>
 
-                    {/* Species Tags */}
                     {processor.species.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-4">
                         {processor.species.map(s => (
@@ -368,35 +378,14 @@ export default function FindProcessor() {
                         ))}
                       </div>
                     )}
-
-                    {/* CTA */}
-                    {showsPartnerBooking(processor) ? (
-                      <div className="mt-auto flex items-center justify-between text-sm bg-brand-green rounded-lg px-3 py-2 shadow-sm group-hover:bg-brand-green/90 transition-colors">
-                        <div className="flex items-center font-semibold text-white">
-                          <Calendar className="h-4 w-4 mr-2" />
-                          <span>Book now — real-time availability</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-white" />
-                      </div>
-                    ) : processor.hasPartnerPage === false ? (
-                      <div className="mt-auto flex items-center justify-between text-sm bg-stone-100 rounded-lg px-3 py-2">
-                        <div className="flex items-center text-stone-600">
-                          <Send className="h-4 w-4 mr-2" />
-                          <span>Request info</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-brand-orange transition-colors" />
-                      </div>
-                    ) : (
-                      <div className="mt-auto flex items-center justify-between text-sm bg-stone-100 rounded-lg px-3 py-2">
-                        <div className="flex items-center text-stone-600">
-                          <Send className="h-4 w-4 mr-2" />
-                          <span>Send scheduling request</span>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-brand-orange transition-colors" />
-                      </div>
-                    )}
+                  </Link>
+                  <div className="p-6 pt-2">
+                    <ProcessorBookingAction
+                      processor={processor}
+                      onRequest={(next, intent) => setRequest({ processor: next, intent })}
+                    />
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
             )}
@@ -442,6 +431,15 @@ export default function FindProcessor() {
           </div>
         </div>
       </section>
+
+      <RequestSchedulingModal
+        open={request !== null}
+        onClose={() => setRequest(null)}
+        processorSlug={request?.processor.slug ?? ''}
+        processorName={request?.processor.name ?? ''}
+        intent={request?.intent ?? 'schedule'}
+        processorPhone={request?.processor.phone}
+      />
 
       {/* SEO Content */}
       <section className="py-16 bg-brand-cream">
