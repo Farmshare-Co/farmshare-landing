@@ -1,9 +1,11 @@
-# Mark which customer facilities have a published partners.farmshare.co page.
+# Mark which customer facilities have a live booking page.
 #
-# Queries landingPagePublicBySlug and writes partnerPageLive. The production
-# build does not call the partners API. When a page is published, the next run
-# commits the flag and pushes to main so the plant's Schedule Online button
-# switches to its direct booking link.
+# Queries processingPartnersOne, the same record behind
+# partners.farmshare.co/processors/{slug}. A confirmed miss writes
+# partnerPageLive false. An error leaves the current flag alone. The production
+# build does not call the partners API. When a page appears, the next run
+# commits the flag and pushes to main so Schedule Online switches to the
+# direct booking link.
 # No repository secret is required.
 
 name: Sync partner pages

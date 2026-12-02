@@ -1,15 +1,23 @@
 /**
  * Pure planning for the partner-page sync.
  *
- * The script asks landingPagePublicBySlug once per customer facility slug
- * and writes `partnerPageLive`. Prospects are left alone except that a stale
- * plant-level flag is removed if a customer is later demoted.
+ * A booking page is the public processor at
+ * partners.farmshare.co/processors/{slug}. That page loads
+ * processingPartnersOne. landingPagePublicBySlug is a separate marketing
+ * page and is not the booking check.
+ *
+ * true/false are confirmed. 'unknown' (HTTP error, GraphQL error, or a
+ * payload we cannot read) leaves the current flag alone.
  */
 
 export const PARTNER_GRAPHQL_URL = 'https://api.partners.farmshare.co/api/graphql';
 
-export const LANDING_PAGE_QUERY = `query LandingPagePublicBySlug($slug: String!) {
-  landingPagePublicBySlug(slug: $slug) { slug }
+export const BOOKING_PAGE_QUERY = `query BookingPageBySlug($slug: String) {
+  processingPartnersOne(slug: $slug) {
+    slug
+    isEnabled
+    vendor { _id shop_name }
+  }
 }`;
 
 export function customerFacilitySlugs(processor) {
@@ -22,22 +30,19 @@ export function customerFacilitySlugs(processor) {
   return slug ? [slug] : [];
 }
 
+function isConfirmed(value) {
+  return value === true || value === false;
+}
+
 /**
- * `liveBySlug` must include a boolean for every customer facility slug.
- * A missing result throws so a partial API response cannot mark pages offline.
- * Returns the next directory and whether any flag changed.
+ * `liveBySlug` values are true, false, or 'unknown'.
+ * A plant is skipped entirely when any of its facility slugs is unknown,
+ * so a working booking page is never flipped to the request form on a
+ * partial or failed response.
  */
 export function applyPartnerPageLiveness(processors, liveBySlug) {
   if (!Array.isArray(processors)) throw new Error('processors must be an array');
   if (!liveBySlug || typeof liveBySlug !== 'object') throw new Error('liveBySlug must be an object');
-
-  for (const processor of processors) {
-    for (const slug of customerFacilitySlugs(processor)) {
-      if (typeof liveBySlug[slug] !== 'boolean') {
-        throw new Error(`missing landing-page result for ${slug}`);
-      }
-    }
-  }
 
   let changed = false;
   const next = processors.map((processor) => {
@@ -52,6 +57,8 @@ export function applyPartnerPageLiveness(processors, liveBySlug) {
     }
 
     const slugs = customerFacilitySlugs(processor);
+    if (slugs.some((slug) => !isConfirmed(liveBySlug[slug]))) return processor;
+
     const plantLive = slugs.some((slug) => liveBySlug[slug] === true);
     const facilities = Array.isArray(processor.partnerFacilities) ? processor.partnerFacilities : [];
     let facilityChanged = false;
@@ -76,17 +83,17 @@ export function applyPartnerPageLiveness(processors, liveBySlug) {
   return { processors: next, changed };
 }
 
-export function landingPageIsLive(payload) {
-  if (!payload || typeof payload !== 'object') {
-    throw new Error('partners response was not an object');
-  }
-  if (payload.errors) {
-    throw new Error('partners landing-page query failed');
-  }
-  const page = payload.data && payload.data.landingPagePublicBySlug;
+/**
+ * true when the booking page can render this processor.
+ * false only when the API confirms there is no processor for the slug.
+ * 'unknown' for errors or a shape we do not understand.
+ */
+export function bookingPageStatus(payload) {
+  if (!payload || typeof payload !== 'object' || payload.errors) return 'unknown';
+  const data = payload.data;
+  if (!data || !Object.prototype.hasOwnProperty.call(data, 'processingPartnersOne')) return 'unknown';
+  const page = data.processingPartnersOne;
   if (page == null) return false;
-  if (typeof page !== 'object') {
-    throw new Error('partners landing-page payload was unexpected');
-  }
-  return true;
+  if (typeof page === 'object' && page.vendor && page.vendor._id) return true;
+  return 'unknown';
 }

@@ -32,9 +32,10 @@ export interface Processor {
   /** Explicit opt-out of the partners booking link. Absent means the plant can
    *  schedule. `false` shows Request info. Page existence is `partnerPageLive`. */
   hasPartnerPage?: boolean;
-  /** True when at least one facility slug has a published partners page.
-   *  Chooses Schedule Online (direct link vs onboarding request). The Online
-   *  scheduling filter does not read this field. */
+  /** True when at least one facility slug has a booking page at
+   *  partners.farmshare.co/processors/{slug}. Chooses Schedule Online
+   *  (direct link vs onboarding request). The Online scheduling filter
+   *  does not read this field. */
   partnerPageLive?: boolean;
   /** Multi-facility customers have more than one booking page
    *  (e.g. separate USDA + Custom plants). If set, takes precedence over
