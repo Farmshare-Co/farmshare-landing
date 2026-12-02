@@ -2,8 +2,9 @@
 #
 # Queries processingPartnersOne, the record behind
 # partners.farmshare.co/processors/{slug}. A direct link requires an enabled
-# record, at least one open capacity weekday, and a go-live date that has
-# arrived. Go-live dates come from the dashboard feed when it sends them.
+# record and a go-live date that has arrived. A page with no open days still
+# counts, because farmers use it to join a waitlist. Go-live dates come from
+# the dashboard feed when it sends them.
 # An error leaves the current flag alone. The production build does not call
 # these APIs. When a page becomes bookable, the next run commits and pushes
 # to main.

@@ -74,17 +74,17 @@ test('a disabled booking record counts as no page', () => {
   }), false);
 });
 
-test('an enabled record with no open capacity weekday counts as no page', () => {
+test('an enabled record with no open capacity weekday is still a live booking page', () => {
   assert.equal(bookingPageStatus({
     data: {
       processingPartnersOne: {
         slug: 'busy-bones-butcher-cozad-ne',
         isEnabled: true,
-        capacitySettings: [{ isEnabled: false, dayOfWeek: 'monday' }],
+        capacitySettings: [],
         vendor: { _id: 'vendor-busy', shop_name: 'Busy Bones Butcher' },
       },
     },
-  }), false);
+  }), true);
 });
 
 test('a future go-live date keeps the request form, and a passed date flips to the direct link', () => {

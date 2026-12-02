@@ -20,7 +20,6 @@ export const BOOKING_PAGE_QUERY = `query BookingPageBySlug($slug: String) {
   processingPartnersOne(slug: $slug) {
     slug
     isEnabled
-    capacitySettings { isEnabled dayOfWeek }
     vendor { _id shop_name }
   }
 }`;
@@ -167,15 +166,10 @@ export function applyPartnerPageLiveness(processors, liveBySlug, options = {}) {
   return { processors: next, changed };
 }
 
-function hasOpenCapacity(page) {
-  const days = Array.isArray(page?.capacitySettings) ? page.capacitySettings : [];
-  return days.some((day) => day && day.isEnabled === true);
-}
-
 /**
- * true when the record is enabled and a capacity weekday is on.
- * false when the API confirms there is no processor, the record is disabled,
- * or no capacity weekday is on.
+ * true when the booking record exists and is enabled.
+ * Plants with no open capacity days still count: farmers use the page to join a waitlist.
+ * false when the API confirms there is no processor, or the record is disabled.
  * 'unknown' for errors or a shape we do not understand.
  */
 export function bookingPageStatus(payload) {
@@ -187,6 +181,5 @@ export function bookingPageStatus(payload) {
   if (typeof page !== 'object' || !page.vendor || !page.vendor._id) return 'unknown';
   if (page.isEnabled === false) return false;
   if (page.isEnabled !== true) return 'unknown';
-  if (!hasOpenCapacity(page)) return false;
   return true;
 }

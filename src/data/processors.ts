@@ -32,9 +32,9 @@ export interface Processor {
   /** Explicit opt-out of the partners booking link. Absent means the plant can
    *  schedule. `false` shows Request info. Page existence is `partnerPageLive`. */
   hasPartnerPage?: boolean;
-  /** True when at least one facility has an enabled booking page with a
-   *  capacity day, and `goLiveDate` is not still in the future. The Online
-   *  scheduling filter does not read this field. */
+  /** True when at least one facility has an enabled booking page and
+   *  `goLiveDate` is not still in the future. The Online scheduling filter
+   *  does not read this field. */
   partnerPageLive?: boolean;
   /** YYYY-MM-DD in America/Denver. Absent means the plant is already live.
    *  The dashboard feed overwrites this when it sends `goLiveDate`. */

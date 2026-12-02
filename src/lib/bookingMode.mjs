@@ -75,8 +75,9 @@ export function liveBookingFacilities(processor) {
 }
 
 /**
- * 'direct' — an enabled booking page with capacity, and the go-live date
- * has arrived in America/Denver. No go-live date means already live.
+ * 'direct' — an enabled booking page, and the go-live date has arrived in
+ * America/Denver. No go-live date means already live. A page with no open
+ * days still qualifies, because farmers use it to join a waitlist.
  * 'onboarding' — customer still on the request form.
  * 'info' — customer explicitly opted out with hasPartnerPage false.
  * 'prospect' — not a customer.
