@@ -1023,11 +1023,7 @@
     ],
     "hubspotId": "20397058310",
     "partnerPageLive": false,
-    "partnerPageOverride": {
-      "live": false,
-      "reason": "No booking page yet. Billing starts January 18, 2027.",
-      "until": "2027-01-18"
-    }
+    "goLiveDate": "2027-01-18"
   },
   {
     "name": "Big Sky Butcher",
@@ -5706,7 +5702,7 @@
     ],
     "partnerSlug": "stilson-abattoir-brooklet-ga",
     "hubspotId": "58442664625",
-    "partnerPageLive": true
+    "partnerPageLive": false
   },
   {
     "name": "Hwy 10 Processing",
@@ -6846,11 +6842,7 @@
     "hubspotId": "23216153006",
     "partnerPageLive": false,
     "partnerSlug": "local-cuts-meat-company",
-    "partnerPageOverride": {
-      "live": false,
-      "reason": "New customer. Billing starts January 1, 2027.",
-      "until": "2027-01-01"
-    }
+    "goLiveDate": "2027-01-01"
   },
   {
     "name": "Lone Crow Meat Processing",
@@ -11419,7 +11411,7 @@
     ],
     "partnerSlug": "spruce-hill-meats-bowman-nd",
     "hubspotId": "48895785252",
-    "partnerPageLive": true
+    "partnerPageLive": false
   },
   {
     "name": "St. Anthony Meats",
@@ -12465,11 +12457,7 @@
     "hubspotId": "20397150006",
     "partnerPageLive": false,
     "partnerSlug": "triple-c-meats-anna-il",
-    "partnerPageOverride": {
-      "live": false,
-      "reason": "Booking record is disabled. Billing starts January 1, 2027.",
-      "until": "2027-01-01"
-    }
+    "goLiveDate": "2027-01-01"
   },
   {
     "name": "UP Products LLC",
@@ -30999,11 +30987,7 @@
     "description": "P3 Custom Meats is a meat processor in Dunlap, TN, rated 4.8 stars across 66 Google reviews. Customers highlight their quick turnaround, professional service, and family-owned operation. Common review themes include wild game processing and hunting season slots.",
     "hubspotId": "59180366345",
     "partnerPageLive": false,
-    "partnerPageOverride": {
-      "live": false,
-      "reason": "No booking page yet. Billing starts February 1, 2027.",
-      "until": "2027-02-01"
-    }
+    "goLiveDate": "2027-02-01"
   },
   {
     "name": "Whitleyville Station",
@@ -35720,7 +35704,7 @@
     "description": "Smokey Ridge Meats is a meat processor in Chewelah, WA, rated 4.2 stars across 39 Google reviews. Common review themes include bacon.",
     "partnerSlug": "smokey-ridge-meats-chewelah-wa",
     "hubspotId": "23211361665",
-    "partnerPageLive": true
+    "partnerPageLive": false
   },
   {
     "name": "Mad Dog Ranch",
@@ -36161,7 +36145,7 @@
     "phone": "(406) 322-5666",
     "lat": 45.671174497183,
     "lng": -109.279458074197,
-    "partnerPageLive": true,
+    "partnerPageLive": false,
     "partnerSlug": "stillwater-packing-co-columbus-mt"
   },
   {
@@ -36228,7 +36212,7 @@
     ],
     "description": "Busy Bones Butcher, LLC is a meat processor in Cozad, NE, rated 4.9 stars across 50 Google reviews. Customers highlight their friendly staff and clean facility. Common review themes include custom sausage and smoked meats.",
     "hubspotId": "57145090581",
-    "partnerPageLive": true,
+    "partnerPageLive": false,
     "partnerSlug": "busy-bones-butcher-cozad-ne"
   },
   {
@@ -36319,7 +36303,7 @@
       "establishment"
     ],
     "partnerSlug": "herring-brothers-meats-guilford-me",
-    "partnerPageLive": true
+    "partnerPageLive": false
   },
   {
     "name": "Lawton Meat Processing",

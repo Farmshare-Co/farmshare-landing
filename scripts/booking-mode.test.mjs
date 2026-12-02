@@ -16,15 +16,14 @@ const customer = {
   partnerPageLive: false,
 };
 
-test('a manual override keeps Local Cuts on the request form', () => {
+test('a future go-live date shows the request form even when the page is marked live', () => {
   const held = {
     ...customer,
-    slug: 'local-cuts-meat-company-zephyr-tx',
-    partnerSlug: 'local-cuts-meat-company',
     partnerPageLive: true,
-    partnerPageOverride: { live: false, reason: 'Billing starts January 1, 2027', until: '2027-01-01' },
+    goLiveDate: '2027-01-01',
   };
-  assert.equal(bookingMode(held), 'onboarding');
+  assert.equal(bookingMode(held, new Date('2026-12-02T18:00:00Z')), 'onboarding');
+  assert.equal(bookingMode(held, new Date('2027-01-01T15:00:00Z')), 'direct');
   assert.equal(showsOnlineScheduling(held), true);
 });
 

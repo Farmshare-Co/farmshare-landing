@@ -32,13 +32,25 @@ export function partnerBookingHref(slug) {
   return `https://partners.farmshare.co/processors/${slug}?ref=farmshare-directory`;
 }
 
-function overrideForcesOff(processor) {
-  return processor?.partnerPageOverride?.live === false;
+/** Calendar date in Denver, YYYY-MM-DD. */
+export function denverToday(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Denver',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+/** No date means the plant is already live. A future Denver date is not. */
+export function goLiveHasArrived(goLiveDate, now = new Date()) {
+  if (goLiveDate == null || goLiveDate === '') return true;
+  const today = typeof now === 'string' ? now : denverToday(now);
+  return String(goLiveDate) <= today;
 }
 
 /** One entry per booking target. Multi-facility plants use partnerFacilities. */
 export function bookingFacilities(processor) {
-  const forcedOff = overrideForcesOff(processor);
   const facilities = Array.isArray(processor?.partnerFacilities) ? processor.partnerFacilities : [];
   if (facilities.length > 0) {
     return facilities
@@ -46,7 +58,7 @@ export function bookingFacilities(processor) {
       .map((facility) => ({
         slug: facility.slug,
         label: facility.label || '',
-        partnerPageLive: forcedOff ? false : facility.partnerPageLive === true,
+        partnerPageLive: facility.partnerPageLive === true,
       }));
   }
   const slug = processor?.partnerSlug || processor?.slug;
@@ -54,7 +66,7 @@ export function bookingFacilities(processor) {
   return [{
     slug,
     label: '',
-    partnerPageLive: forcedOff ? false : processor?.partnerPageLive === true,
+    partnerPageLive: processor?.partnerPageLive === true,
   }];
 }
 
@@ -63,14 +75,16 @@ export function liveBookingFacilities(processor) {
 }
 
 /**
- * 'direct' — at least one facility has a published partners page.
- * 'onboarding' — customer whose calendars are not published yet.
+ * 'direct' — an enabled booking page with capacity, and the go-live date
+ * has arrived in America/Denver. No go-live date means already live.
+ * 'onboarding' — customer still on the request form.
  * 'info' — customer explicitly opted out with hasPartnerPage false.
  * 'prospect' — not a customer.
  */
-export function bookingMode(processor) {
+export function bookingMode(processor, now = new Date()) {
   if (!processor || processor.status !== 'customer') return 'prospect';
   if (processor.hasPartnerPage === false) return 'info';
+  if (!goLiveHasArrived(processor.goLiveDate, now)) return 'onboarding';
   if (liveBookingFacilities(processor).length > 0) return 'direct';
   return 'onboarding';
 }

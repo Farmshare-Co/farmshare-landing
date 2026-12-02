@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  applyGoLiveDates,
   applyPartnerPageLiveness,
   bookingPageStatus,
   customerFacilitySlugs,
@@ -37,6 +38,7 @@ const oneSixtyPayload = {
     processingPartnersOne: {
       slug: 'one-sixty-processing-shawnee-ok',
       isEnabled: true,
+      capacitySettings: [{ isEnabled: true, dayOfWeek: 'monday' }],
       vendor: { _id: 'vendor-1', shop_name: 'One Sixty Processing' },
     },
   },
@@ -65,36 +67,77 @@ test('a disabled booking record counts as no page', () => {
       processingPartnersOne: {
         slug: 'triple-c-meats-anna-il',
         isEnabled: false,
+        capacitySettings: [{ isEnabled: true, dayOfWeek: 'monday' }],
         vendor: { _id: 'vendor-triple', shop_name: 'Triple C Meats' },
       },
     },
   }), false);
 });
 
-test('a manual override keeps the request form when the booking record is enabled', () => {
+test('an enabled record with no open capacity weekday counts as no page', () => {
+  assert.equal(bookingPageStatus({
+    data: {
+      processingPartnersOne: {
+        slug: 'busy-bones-butcher-cozad-ne',
+        isEnabled: true,
+        capacitySettings: [{ isEnabled: false, dayOfWeek: 'monday' }],
+        vendor: { _id: 'vendor-busy', shop_name: 'Busy Bones Butcher' },
+      },
+    },
+  }), false);
+});
+
+test('a future go-live date keeps the request form, and a passed date flips to the direct link', () => {
   const localCuts = {
     slug: 'local-cuts-meat-company-zephyr-tx',
     status: 'customer',
     partnerSlug: 'local-cuts-meat-company',
     partnerPageLive: true,
-    partnerPageOverride: {
-      live: false,
-      reason: 'Billing starts January 1, 2027',
-      until: '2027-01-01',
-    },
+    goLiveDate: '2027-01-01',
   };
-  const result = applyPartnerPageLiveness([localCuts], {
+  const held = applyPartnerPageLiveness([localCuts], {
     'local-cuts-meat-company': true,
-  });
-  assert.equal(result.changed, true);
-  assert.equal(result.processors[0].partnerPageLive, false);
-  assert.deepEqual(result.processors[0].partnerPageOverride, localCuts.partnerPageOverride);
+  }, { today: '2026-12-02' });
+  assert.equal(held.processors[0].partnerPageLive, false);
+  assert.equal(held.processors[0].goLiveDate, '2027-01-01');
 
-  const again = applyPartnerPageLiveness(result.processors, {
+  const opened = applyPartnerPageLiveness(held.processors, {
     'local-cuts-meat-company': true,
-  });
-  assert.equal(again.changed, false);
-  assert.equal(again.processors[0].partnerPageLive, false);
+  }, { today: '2027-01-01' });
+  assert.equal(opened.processors[0].partnerPageLive, true);
+});
+
+test('the dashboard go-live date wins and a missing field leaves the seed alone', () => {
+  const seeded = {
+    slug: 'local-cuts-meat-company-zephyr-tx',
+    name: 'Local Cuts Meat Company',
+    state: 'TX',
+    status: 'customer',
+    hubspotId: '23216153006',
+    goLiveDate: '2027-01-01',
+  };
+  const fromFeed = applyGoLiveDates([seeded], [{
+    hubspotId: '23216153006',
+    name: 'Different Display Name',
+    state: 'TX',
+    goLiveDate: '2027-03-01',
+  }]);
+  assert.equal(fromFeed.processors[0].goLiveDate, '2027-03-01');
+
+  const oldFeed = applyGoLiveDates(fromFeed.processors, [{
+    hubspotId: '23216153006',
+    name: 'Local Cuts Meat Company',
+    state: 'TX',
+  }]);
+  assert.equal(oldFeed.changed, false);
+  assert.equal(oldFeed.processors[0].goLiveDate, '2027-03-01');
+
+  const cleared = applyGoLiveDates(oldFeed.processors, [{
+    hubspotId: '23216153006',
+    name: 'Local Cuts Meat Company',
+    goLiveDate: null,
+  }]);
+  assert.equal(cleared.processors[0].goLiveDate, undefined);
 });
 
 test('the sync writes partnerPageLive per facility and leaves prospects alone', () => {

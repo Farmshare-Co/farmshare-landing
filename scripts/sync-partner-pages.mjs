@@ -14,16 +14,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BOOKING_PAGE_QUERY,
+  DASHBOARD_CUSTOMERS_URL,
   PARTNER_GRAPHQL_URL,
+  applyGoLiveDates,
   applyPartnerPageLiveness,
   bookingPageStatus,
   customerFacilitySlugs,
+  parseDashboardCustomers,
 } from './partner-pages-lib.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const processorsFile = path.join(root, 'src/data/processors.json');
 const dryRun = process.argv.includes('--dry-run');
+const dashboardUrl = process.env.DASHBOARD_NETWORK_CUSTOMERS_URL || DASHBOARD_CUSTOMERS_URL;
 
 async function fetchStatus(slug) {
   try {
@@ -42,8 +46,24 @@ async function fetchStatus(slug) {
   }
 }
 
+async function fetchGoLiveCustomers() {
+  try {
+    const response = await fetch(dashboardUrl, { headers: { accept: 'application/json' } });
+    if (!response.ok) {
+      console.log(`Dashboard go-live feed skipped: HTTP ${response.status}. Stored dates kept.`);
+      return [];
+    }
+    return parseDashboardCustomers(await response.text());
+  } catch (error) {
+    console.log(`Dashboard go-live feed skipped: ${error instanceof Error ? error.message : error}. Stored dates kept.`);
+    return [];
+  }
+}
+
 async function main() {
-  const processors = JSON.parse(fs.readFileSync(processorsFile, 'utf8'));
+  const loaded = JSON.parse(fs.readFileSync(processorsFile, 'utf8'));
+  const dated = applyGoLiveDates(loaded, await fetchGoLiveCustomers());
+  const processors = dated.processors;
   const slugs = [...new Set(processors.flatMap((processor) => customerFacilitySlugs(processor)))];
   const liveBySlug = {};
   const queue = [...slugs];
@@ -55,7 +75,8 @@ async function main() {
   });
   await Promise.all(workers);
 
-  const { processors: next, changed } = applyPartnerPageLiveness(processors, liveBySlug);
+  const { processors: next, changed: flagsChanged } = applyPartnerPageLiveness(processors, liveBySlug);
+  const changed = dated.changed || flagsChanged;
   const liveCount = Object.values(liveBySlug).filter((value) => value === true).length;
   const unknownCount = Object.values(liveBySlug).filter((value) => value === 'unknown').length;
   if (!changed) {

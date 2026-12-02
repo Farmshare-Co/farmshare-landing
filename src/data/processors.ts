@@ -32,20 +32,13 @@ export interface Processor {
   /** Explicit opt-out of the partners booking link. Absent means the plant can
    *  schedule. `false` shows Request info. Page existence is `partnerPageLive`. */
   hasPartnerPage?: boolean;
-  /** True when at least one facility slug has an enabled booking page at
-   *  partners.farmshare.co/processors/{slug}. Chooses Schedule Online
-   *  (direct link vs onboarding request). The Online scheduling filter
-   *  does not read this field. */
+  /** True when at least one facility has an enabled booking page with a
+   *  capacity day, and `goLiveDate` is not still in the future. The Online
+   *  scheduling filter does not read this field. */
   partnerPageLive?: boolean;
-  /** Manual hold the partner-page sync always obeys. `live: false` keeps
-   *  the request form until this object is removed, even if a booking
-   *  record is enabled. `until` is the planned go-live date, not an
-   *  automatic expiry. */
-  partnerPageOverride?: {
-    live: boolean;
-    reason: string;
-    until?: string;
-  };
+  /** YYYY-MM-DD in America/Denver. Absent means the plant is already live.
+   *  The dashboard feed overwrites this when it sends `goLiveDate`. */
+  goLiveDate?: string;
   /** Multi-facility customers have more than one booking page
    *  (e.g. separate USDA + Custom plants). If set, takes precedence over
    *  `partnerSlug` when rendering booking CTAs. */
