@@ -36,67 +36,24 @@ function HeroLogo({ processor }: { processor: Processor }) {
   );
 }
 
-interface ReviewItem { author: string; rating: number | null; text: string; relativeTime: string | null; }
-
+/** Partial stars for a rating already stored on the listing. */
 function StarRow({ rating }: { rating: number }) {
   return (
-    <div className="flex items-center gap-0.5 flex-shrink-0">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={`h-3.5 w-3.5 ${n <= Math.round(rating) ? 'fill-amber-400 text-amber-400' : 'text-stone-300'}`} />
-      ))}
-    </div>
-  );
-}
-
-/** Live Google reviews for a listing, fetched from /api/reviews (edge-cached).
- *  Renders nothing until reviews load, and nothing if there are none. */
-function GoogleReviews({ name, location, rating, count }: { name: string; location: string; rating?: number; count?: number }) {
-  const [reviews, setReviews] = useState<ReviewItem[] | null>(null);
-  const [apiRating, setApiRating] = useState<number | null>(rating ?? null);
-  const [apiCount, setApiCount] = useState<number | null>(count ?? null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const qs = `name=${encodeURIComponent(name)}&location=${encodeURIComponent(location)}`;
-    fetch(`/api/reviews?${qs}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data: { rating: number | null; userRatingCount: number | null; reviews: ReviewItem[] }) => {
-        if (cancelled) return;
-        setReviews(data.reviews || []);
-        if (data.rating != null) setApiRating(data.rating);
-        if (data.userRatingCount != null) setApiCount(data.userRatingCount);
-      })
-      .catch(() => { if (!cancelled) setReviews([]); });
-    return () => { cancelled = true; };
-  }, [name, location]);
-
-  if (!reviews || reviews.length === 0) return null;
-
-  return (
-    <div className="mb-6">
-      <div className="flex items-center gap-2 text-brand-green font-bold mb-3">
-        <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-        Google reviews
-        {apiRating != null && (
-          <span className="text-sm font-normal text-stone-600">
-            {apiRating.toFixed(1)}{apiCount != null ? ` · ${apiCount} reviews` : ''}
+    <span className="flex items-center gap-0.5" aria-hidden="true">
+      {[1, 2, 3, 4, 5].map((n) => {
+        const fill = Math.min(1, Math.max(0, rating - (n - 1)));
+        return (
+          <span key={n} className="relative inline-block h-4 w-4">
+            <Star className="h-4 w-4 text-white/30" />
+            {fill > 0 && (
+              <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                <Star className="h-4 w-4 fill-brand-yellow text-brand-yellow" />
+              </span>
+            )}
           </span>
-        )}
-      </div>
-      <div className="space-y-3">
-        {reviews.slice(0, 5).map((r, i) => (
-          <div key={i} className="bg-brand-cream rounded-lg p-4">
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="font-semibold text-stone-800 text-sm">{r.author}</span>
-              {r.rating != null && <StarRow rating={r.rating} />}
-            </div>
-            {r.relativeTime && <div className="text-xs text-stone-400 mb-1">{r.relativeTime}</div>}
-            <p className="text-sm text-stone-700 whitespace-pre-line">{r.text}</p>
-          </div>
-        ))}
-      </div>
-      <p className="text-xs text-stone-400 mt-2">Reviews from Google.</p>
-    </div>
+        );
+      })}
+    </span>
   );
 }
 
@@ -316,17 +273,22 @@ export default function ProcessorDetail() {
               ))}
             </div>
             {processor.rating != null && (
-              <div className="flex items-center justify-center gap-1.5 text-brand-cream/90 text-sm mb-8">
-                <Star className="h-4 w-4 fill-brand-yellow text-brand-yellow" />
-                <span className="font-bold">{processor.rating}</span>
+              <div
+                className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-brand-cream/90 text-sm mb-8"
+                aria-label={`Google rating ${processor.rating.toFixed(1)} out of 5${processor.userRatingCount != null ? `, ${processor.userRatingCount.toLocaleString()} Google ${processor.userRatingCount === 1 ? 'review' : 'reviews'}` : ''}`}
+              >
+                <StarRow rating={processor.rating} />
+                <span className="font-bold">{processor.rating.toFixed(1)}</span>
                 {processor.userRatingCount != null && (
-                  <span className="text-brand-cream/60">({processor.userRatingCount} {processor.userRatingCount === 1 ? 'review' : 'reviews'})</span>
+                  <span className="text-brand-cream/60">
+                    ({processor.userRatingCount.toLocaleString()} Google {processor.userRatingCount === 1 ? 'review' : 'reviews'})
+                  </span>
                 )}
                 {processor.businessStatus === 'CLOSED_PERMANENTLY' && (
-                  <span className="ml-3 bg-red-500/20 text-red-200 text-xs font-bold px-2 py-0.5 rounded-full">Permanently closed</span>
+                  <span className="ml-1 bg-red-500/20 text-red-200 text-xs font-bold px-2 py-0.5 rounded-full">Permanently closed</span>
                 )}
                 {processor.businessStatus === 'CLOSED_TEMPORARILY' && (
-                  <span className="ml-3 bg-amber-500/20 text-amber-200 text-xs font-bold px-2 py-0.5 rounded-full">Temporarily closed</span>
+                  <span className="ml-1 bg-amber-500/20 text-amber-200 text-xs font-bold px-2 py-0.5 rounded-full">Temporarily closed</span>
                 )}
               </div>
             )}
@@ -446,9 +408,6 @@ export default function ProcessorDetail() {
                   </ul>
                 </div>
               )}
-
-              {/* Google reviews (live, edge-cached) */}
-              <GoogleReviews name={processor.name} location={placeLabel} rating={processor.rating} count={processor.userRatingCount} />
 
               {bookable ? (
                 <>
