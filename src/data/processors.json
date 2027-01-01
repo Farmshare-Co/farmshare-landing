@@ -6840,7 +6840,7 @@
       "establishment"
     ],
     "hubspotId": "23216153006",
-    "partnerPageLive": false,
+    "partnerPageLive": true,
     "partnerSlug": "local-cuts-meat-company",
     "goLiveDate": "2027-01-01"
   },
@@ -12456,8 +12456,7 @@
     ],
     "hubspotId": "20397150006",
     "partnerPageLive": false,
-    "partnerSlug": "triple-c-meats-anna-il",
-    "goLiveDate": "2027-01-01"
+    "partnerSlug": "triple-c-meats-anna-il"
   },
   {
     "name": "UP Products LLC",
