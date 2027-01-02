@@ -2553,7 +2553,8 @@
       "establishment"
     ],
     "partnerSlug": "country-meats-cataldo-id",
-    "partnerPageLive": true
+    "partnerPageLive": true,
+    "hubspotId": "53771373075"
   },
   {
     "name": "Country Village Meats",
@@ -3540,7 +3541,7 @@
     ],
     "logo": "/logos/double-l-processing-ny.png",
     "slug": "double-l-processing-ny",
-    "status": "customer",
+    "status": "prospect",
     "description": "Double L Processing is a custom meat processor in NY, offering beef, pork, lamb, bison (new), goat, elk (occasional) processing services.",
     "lat": 42.749427399999995,
     "lng": -74.013154,
@@ -6808,7 +6809,7 @@
     ],
     "logo": "https://static.wixstatic.com/media/496db4_9662fc14c10949de8924ec4f7b3a6475~mv2.jpg",
     "slug": "local-cuts-meat-company-zephyr-tx",
-    "status": "customer",
+    "status": "prospect",
     "address": "3024 FM 1467 SOUTH",
     "zip": "76890",
     "phone": "(325) 510-5064",
@@ -11376,7 +11377,7 @@
       "Lamb",
       "Bison"
     ],
-    "logo": "https://www.sprucehillmeats.com/image/cache/Spuce-Hill-meats.jpg",
+    "logo": "/logos/spruce-hill-meats-llc-bowman-nd.png",
     "slug": "spruce-hill-meats-llc-bowman-nd",
     "status": "customer",
     "address": "8556 147th Ave SW",
@@ -12919,7 +12920,7 @@
     ],
     "logo": "/logos/westcliffe.avif",
     "slug": "westcliffe-meats-westcliffe-co",
-    "status": "customer",
+    "status": "prospect",
     "address": "1358 CR 140",
     "zip": "81252",
     "phone": "(719) 373-0196",
@@ -14028,7 +14029,7 @@
     ],
     "logo": "/logos/br-meat.jpg",
     "slug": "b-and-r-meat-processing-winslow-ar",
-    "status": "customer",
+    "status": "prospect",
     "address": "633 N Devils Den Rd",
     "zip": "72959",
     "phone": "(479) 634-2211",
@@ -30916,7 +30917,7 @@
     ],
     "logo": "https://images.squarespace-cdn.com/content/v1/63333a6d47897d1f3d15efa8/e1242978-6126-48ab-8027-0d57dcfbf1d7/hampton+logo.jpg",
     "slug": "hampton-meat-company-216-breeden-dr-tn",
-    "status": "prospect",
+    "status": "customer",
     "address": "go straight up the hill to the left - don't turn right",
     "zip": "37322",
     "phone": "(423) 334-1079",
@@ -30943,7 +30944,8 @@
       "point_of_interest",
       "establishment"
     ],
-    "description": "Hampton Meat Company is a meat processor in 216 Breeden Dr, TN, rated 4.1 stars across 31 Google reviews. Customers highlight their friendly staff. Common review themes include custom sausage and bacon."
+    "description": "Hampton Meat Company is a meat processor in 216 Breeden Dr, TN, rated 4.1 stars across 31 Google reviews. Customers highlight their friendly staff. Common review themes include custom sausage and bacon.",
+    "hubspotId": "23221666056"
   },
   {
     "name": "P3 Custom Meats",
@@ -36268,7 +36270,7 @@
       "Hog",
       "Lamb"
     ],
-    "logo": null,
+    "logo": "/logos/herring-brothers-meats-retail-store-guilford-me.png",
     "slug": "herring-brothers-meats-retail-store-guilford-me",
     "status": "customer",
     "address": "346 Water St",
@@ -36302,7 +36304,8 @@
       "establishment"
     ],
     "partnerSlug": "herring-brothers-meats-guilford-me",
-    "partnerPageLive": true
+    "partnerPageLive": true,
+    "hubspotId": "59053585170"
   },
   {
     "name": "Lawton Meat Processing",
@@ -36332,7 +36335,7 @@
       "Goat",
       "Lamb"
     ],
-    "logo": null,
+    "logo": "/logos/new-england-meat-company-stafford-springs-ct.png",
     "slug": "new-england-meat-company-stafford-springs-ct",
     "status": "customer",
     "hubspotId": "58429132094",
@@ -36343,5 +36346,49 @@
     "lat": 41.9683560909,
     "lng": -72.28714082789,
     "partnerPageLive": false
+  },
+  {
+    "name": "Farmington Locker",
+    "location": "IA",
+    "state": "IA",
+    "species": [],
+    "logo": null,
+    "slug": "farmington-locker-ia",
+    "status": "customer",
+    "hubspotId": "58839049376",
+    "website": "https://bsmeatsfarmington.com"
+  },
+  {
+    "name": "Home on the Range",
+    "location": "WY",
+    "state": "WY",
+    "species": [],
+    "logo": "/logos/home-on-the-range-wy.jpg",
+    "slug": "home-on-the-range-wy",
+    "status": "customer",
+    "hubspotId": "35606141737",
+    "website": "https://homeontherangemeatprocessing.com"
+  },
+  {
+    "name": "Limit Bid Packing",
+    "location": "WA",
+    "state": "WA",
+    "species": [],
+    "logo": "/logos/limit-bid-packing-wa.png",
+    "slug": "limit-bid-packing-wa",
+    "status": "customer",
+    "hubspotId": "59161596033",
+    "website": "https://limitbidpacking.com"
+  },
+  {
+    "name": "Route 66 Meat Processing",
+    "location": "OK",
+    "state": "OK",
+    "species": [],
+    "logo": "/logos/route-66-meat-processing-ok.png",
+    "slug": "route-66-meat-processing-ok",
+    "status": "customer",
+    "hubspotId": "63031622184",
+    "website": "https://route66meatprocessing.com"
   }
 ]
